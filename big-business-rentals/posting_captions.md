@@ -3847,3 +3847,9 @@ FB pinned comment (fb_first_comment): Follow the page for more Las Vegas party p
 IG 1pm: same hook, shorter, AI concept art disclosed, 5 hashtags.
 QUEUED 2026-11-23T13:00:00-08:00 (21:00Z): FB 6b0439b26b6de502825fcf42, IG 6b0439b27e433fe9cacda2db. Approval ids 82, 83.
 Open manual items: IG pinned first comment not supported by the tool; confirm FB pinned comment attached; Meta AI label on the photorealistic image may need adding by hand in Business Suite (Buffer cannot set it).
+
+## THURSDAY DEC 10 · 1pm REFERRAL FLYER REALTORS (Hail, 5am Vegas; FB feed + IG Story)
+Rotation check: Thu = referral. Profession run: ... Caterer, Florist (Nov 19), Realtor next. Images flyers2026/BB26_Referral_Thu10.png (1080x1350) + _Story.png (1080x1920), build_thu10_referral.py. Emerald + gold, headline "Keys in hand. Chairs next.", fine print verbatim, no "free", no em dashes. Numeric QA only (sizes checked, no image viewer): please eyeball once.
+FB: Realtors in Las Vegas: closing day is the moment your clients start planning the housewarming, and they usually ask you who to call. (tables, chairs, tents, crews; up to $100 per booking, size-based, no limit, paid after event) #LasVegasRealtor #VegasRealEstate #LasVegasEvents #VegasPartyRentals #EventPros. fb_first_comment set. IG Story: image only.
+QUEUED 2026-12-10T13:00:00-08:00 (21:00Z): FB 6b1aa2a0aed1ab2da0b40237, IG Story 6b1aa2a00cf73148a37a0a6e. Approval ids filed (see ledger).
+Note: caption log and ledger had no entries between Nov 23 and Dec 10; checked, nothing newer found. Confirm FB pinned comment attached.
