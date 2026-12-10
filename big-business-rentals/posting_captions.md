@@ -3864,3 +3864,11 @@ TT: wrapping paper pet shoot: the cat left, Princess volunteered, the cat came b
 YT: "The wrapping paper pet photoshoot: take 3 nailed it 🎁 #Shorts" (category 23)
 QUEUED all at 2026-12-10T17:00:00-08:00 (2026-12-11T01:00Z): FB 6b1adc9f848610c9069fa904, IG 6b1adc9cd8ebe6dfeac0f748, TT 6b1adc9c14adb74f92bcd726, YT 6b1adc9d848610c9069fa900.
 Open manual items: Buffer rejects a first comment on FB Reels, so none attached (FB pinned comment, add by hand if wanted); IG first comment not supported by the tool.
+
+## THURSDAY DEC 10 · EP. 56 THE HEADCOUNT (8pm, FB reel + IG reel + TikTok + YouTube Short; 26s, SFX only; rendered and queued by Hail Dec 10 noon Vegas)
+Episode check: fb_safe held Ep46 to Ep55, no EP. 56 in the log or ledger. EP. 56 (reelsD REELS[56], build_sun22_episode.py) was built and QA'd Nov 22 but never rendered or queued, so it airs now. Season Two record after this one: 10 W · 6 L.
+Story: Dec 19 guest list board with a flipping counter and a self-building floor-plan strip. Lil and Baby add friends, group chat bursts, Mrs. Never Wrong's sticky note says 73, the last RSVP is the cat. Video fb_safe/BB_Chronicles_Ep56_TheHeadcount.mp4, 1080x1920, 30fps, 26.0s, audio mean -17.6 dB, max -1.3 dB. QA numeric only (no console errors, 8 frames non-blank); please eyeball once.
+FB: the big business chronicles ep. 56: the headcount. 36 guests on the list. lil invited a friend, baby invited two, and the last rsvp was the cat. 📋 #lasvegas #family #animation #comedy
+IG: EP. 56 long caption ending on "How much does your guest list grow once the invites go out?" TT: "the last RSVP was the cat." YT: "EP. 56: The Headcount 📋 The last RSVP was the cat #Shorts" (category 23)
+QUEUED all at 2026-12-10T20:00:00-08:00 (2026-12-11T04:00Z): FB 6b1b05d5244e24c9f78090f8, IG 6b1b05d2244e24c9f78090b6, TT 6b1b05d24095f34b4595389c, YT 6b1b05d350fca4d995298090.
+Open manual items: FB Reels reject a first comment (none attached, add by hand); IG first comment unsupported by the tool.
