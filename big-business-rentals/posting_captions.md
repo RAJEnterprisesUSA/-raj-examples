@@ -3853,3 +3853,14 @@ Rotation check: Thu = referral. Profession run: ... Caterer, Florist (Nov 19), R
 FB: Realtors in Las Vegas: closing day is the moment your clients start planning the housewarming, and they usually ask you who to call. (tables, chairs, tents, crews; up to $100 per booking, size-based, no limit, paid after event) #LasVegasRealtor #VegasRealEstate #LasVegasEvents #VegasPartyRentals #EventPros. fb_first_comment set. IG Story: image only.
 QUEUED 2026-12-10T13:00:00-08:00 (21:00Z): FB 6b1aa2a0aed1ab2da0b40237, IG Story 6b1aa2a00cf73148a37a0a6e. Approval ids filed (see ledger).
 Note: caption log and ledger had no entries between Nov 23 and Dec 10; checked, nothing newer found. Confirm FB pinned comment attached.
+
+## THURSDAY DEC 10 · 5pm TREND REMIX #35 "THE WRAPPING PAPER PHOTOSHOOT" (Hail, 9am Vegas, SOCIAL pool): FB/IG/TT/YT QUEUED
+Trend (Google News, checked Dec 10 2026, coverage dated Dec 3 to Dec 9): pets posed on Christmas wrapping paper, a viral tuxedo cat and a dachshund. GTA6 theme expired Nov 28, so normal trending-topic rule. No remix logged between Nov 23 and Dec 10 (checked log and ledger). No outlet, pet owner or account named.
+Build: halloween/reelH.html REELS[62] (reelT62), build_thu10_remix.py, QA build_thu10_remix_qa.py (12-frame sheet daily-posts/qa_thu10_remix_contact.png). Video halloween/BB_Trend_WrappingPaperShoot.mp4, 1080x1920, 30fps, 25.8s, audio mean -15.6 dB, max -0.7 dB. Cast: Dad, Princess, Vaeh, cat. Gags: paper backdrop unrolls, table drops in, TAKE counter chip, take 1 cat leaves, take 2 Princess volunteers as the pet, take 3 cat nails it, Vaeh shoots without looking up, polaroid. Tagline YOU SHOOT. WE SET THE TABLE.
+QA numeric only (no image viewer): no console errors, caption widths 577 to 780 of 1080, pixel probes (cat on table at 7.9, 14.9; absent at 11.0; flash mean 203 then 67; polaroid white present; chip green at 15.8). Please eyeball once.
+FB: everybody is doing the wrapping paper pet photoshoot this week. take 1: the cat left. take 2: Princess volunteered to be the pet. take 3: the cat came back, nailed it, and Vaeh never looked up. 🎁 #lasvegas #partyrentals #comedy #animation #holidayparty
+IG: same story, adds delivered/set up/picked up tie and "Message us your date and headcount."
+TT: wrapping paper pet shoot: the cat left, Princess volunteered, the cat came back and nailed it. 🎁
+YT: "The wrapping paper pet photoshoot: take 3 nailed it 🎁 #Shorts" (category 23)
+QUEUED all at 2026-12-10T17:00:00-08:00 (2026-12-11T01:00Z): FB 6b1adc9f848610c9069fa904, IG 6b1adc9cd8ebe6dfeac0f748, TT 6b1adc9c14adb74f92bcd726, YT 6b1adc9d848610c9069fa900.
+Open manual items: Buffer rejects a first comment on FB Reels, so none attached (FB pinned comment, add by hand if wanted); IG first comment not supported by the tool.
