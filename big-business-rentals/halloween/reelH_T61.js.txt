@@ -1,0 +1,135 @@
+
+// ---------- T61: TREND REMIX · "pick your job" (GTA6 VIBE WEEK day 3 of 8, 26.0s) ----------
+// SOCIAL/lifestyle pool, checked Nov 23 2026 (Google News, dated Nov 2 to Nov 21): hosts are handing out jobs to Thanksgiving guests
+// (a gadget that assigns chores, plus a Nov 21 "should guests chip in" debate). No outlet, brand, gadget or person is named on screen.
+// Ours: a character-select style JOB BOARD (CHAIRS, TABLE, SUPERVISOR, TEARDOWN). Lil and Baby lock CHAIRS, Vaeh locks TABLE without looking up,
+// Unc locks SUPERVISOR and leans back, nobody picks TEARDOWN, the cat takes it and falls asleep, and the tile is reassigned to our crew.
+// Original sunset + neon look and original lettering (sky and plaza come from skyT59, seated rig and chair from the T60 helpers).
+const ROLE61=['CHAIRS','TABLE','SUPERVISOR','TEARDOWN'];
+const UNC61={n:'UNC', sk:0.78, style:undefined, face:-1, cx:765, x0:1300, tw0:11.9, tw1:13.5, mouth:'smile'};
+function noteT61(x,y,s,a){
+  ctx.save(); ctx.globalAlpha=a; ctx.translate(x,y); ctx.scale(s,s); ctx.lineCap='round';
+  ctx.strokeStyle=INK; ctx.lineWidth=14; ctx.beginPath(); ctx.moveTo(11,-3); ctx.lineTo(11,-44); ctx.lineTo(28,-34); ctx.stroke();
+  ctx.fillStyle=INK; ctx.beginPath(); ctx.ellipse(0,0,19,15,-0.4,0,7); ctx.fill();
+  ctx.strokeStyle='#ffd94d'; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(11,-3); ctx.lineTo(11,-44); ctx.lineTo(28,-34); ctx.stroke();
+  ctx.fillStyle='#ffd94d'; ctx.beginPath(); ctx.ellipse(0,0,13,10,-0.4,0,7); ctx.fill();
+  ctx.restore();
+}
+function whistleT61(x,yTop,t,t0,t1){
+  if(t<t0||t>t1) return; const fade=Math.min(1,(t-t0)/0.3,(t1-t)/0.4);
+  for(let j=0;j<3;j++){ const u=(((t-t0)*0.75)+j/3)%1; noteT61(x+Math.sin(u*6+j*2)*22+j*8, yTop-u*130, 0.8, Math.sin(Math.PI*u)*fade); }
+}
+function zzzT61(x,y,t,t0){
+  if(t<t0) return; ctx.save(); ctx.textAlign='center'; ctx.lineJoin='round';
+  for(let j=0;j<3;j++){ const u=(((t-t0)*0.6)+j/3)%1, fs=30+j*10; ctx.globalAlpha=Math.sin(Math.PI*u);
+    ctx.font=fs+'px "Archivo Black"'; ctx.lineWidth=10; ctx.strokeStyle=INK; ctx.strokeText('Z',x+u*40+j*8,y-u*110); ctx.fillStyle='#fff'; ctx.fillText('Z',x+u*40+j*8,y-u*110); }
+  ctx.restore();
+}
+function clipT61(x,y,rot,s){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.scale(s,s); ctx.lineWidth=6; ctx.strokeStyle=INK; ctx.lineJoin='round';
+  ctx.fillStyle='#b9854a'; rr(-34,-48,68,96,8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#fffaf0'; rr(-26,-34,52,78,4); ctx.fill();
+  ctx.fillStyle=GOLD; for(let i=0;i<4;i++) ctx.fillRect(-18,-24+i*17,36-(i%2)*10,5);
+  ctx.fillStyle='#aab0c4'; rr(-15,-56,30,16,5); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+function heldChairT61(x,face,sk,A,t,t0,sc){
+  if(t<t0) return; const k=easeOutBack(Math.min(1,(t-t0)/0.3)); const h=handT58(x,face,sk,A);
+  ctx.save(); ctx.translate(h[0],h[1]); ctx.scale(sc*k*(face===1?-1:1),sc*k); ctx.translate(0,-(FLOOR-170)); drawChair(0,0,0,0); ctx.restore();
+}
+// which tile state at time t: {lock:null|{who,at}, pick:bool}
+function tileStateT61(i,t){
+  if(i===0){ if(t>=8.4) return {who:'LIL + BABY',at:8.4,pick:false}; if(t>=7.6) return {who:'LIL',at:7.6,pick:false};
+    return {who:null,pick:(t>=6.6&&t<7.6)||(t>=7.7&&t<8.4)}; }
+  if(i===1){ if(t>=10.4) return {who:'VAEH',at:10.4,pick:false}; return {who:null,pick:(t>=9.7)}; }
+  if(i===2){ if(t>=13.95) return {who:'UNC',at:13.95,pick:false}; return {who:null,pick:(t>=13.0)}; }
+  if(t>=19.8) return {who:'OUR CREW',at:19.8,pick:false,crew:true};
+  if(t>=18.4) return {who:'CAT',sub:'ASLEEP',at:18.4,pick:false};
+  return {who:null,pick:false,alarm:(t>=16.0)};
+}
+function boardT61(t){
+  const t0=6.2; if(t<t0) return; const kk=ease((t-t0)/0.5), dy=(1-kk)*-320;
+  const w=235, gap=14, x0=(1080-(4*w+3*gap))/2, y=486, h=150;
+  ctx.save(); ctx.translate(0,dy);
+  // header chip
+  ctx.fillStyle='#ff8a3c'; rr(540-150,430,300,46,12); ctx.fill();
+  ctx.textAlign='center'; ctx.font='600 32px Oswald'; ctx.fillStyle=INK; ctx.fillText('PICK YOUR JOB',540,464);
+  for(let i=0;i<4;i++){
+    const S=tileStateT61(i,t), x=x0+i*(w+gap), lt=S.who?(t-S.at):9;
+    const pk=S.who?(1+0.12*Math.max(0,1-lt/0.3)):1;
+    ctx.save(); ctx.translate(x+w/2,y+h/2); ctx.scale(pk,pk); ctx.translate(-(x+w/2),-(y+h/2));
+    const pulse=0.5+0.5*Math.sin(t*9);
+    let fill='rgba(26,15,43,.92)', stroke=GOLD, sc='#ffd94d', lab='OPEN';
+    if(S.who){ fill='rgba(24,96,58,.94)'; stroke='#2fbf71'; sc='#aef3c9'; lab=S.sub?(S.who+': '+S.sub):S.who; }
+    if(S.crew){ fill='rgba(110,72,8,.96)'; stroke=GOLD; sc='#ffe9a8'; lab='OUR CREW'; }
+    if(S.pick){ stroke='#ffffff'; lab='PICKING'+'...'.slice(0,1+Math.floor(t*3)%3); ctx.shadowColor='#fff'; ctx.shadowBlur=12+14*pulse; }
+    if(S.alarm){ fill='rgba(120,20,70,'+(0.82+0.12*pulse)+')'; stroke='#ff5fb8'; sc='#ffd0ea'; lab='NO TAKERS'; ctx.shadowColor='#ff2ea6'; ctx.shadowBlur=14+18*pulse; }
+    ctx.fillStyle=fill; rr(x,y,w,h,20); ctx.fill(); ctx.strokeStyle=stroke; ctx.lineWidth=5; rr(x,y,w,h,20); ctx.stroke(); ctx.shadowBlur=0;
+    ctx.textAlign='center'; ctx.lineJoin='round';
+    fitT59(ROLE61[i],'#px "Archivo Black"',40,w-34); ctx.lineWidth=8; ctx.strokeStyle=INK; ctx.strokeText(ROLE61[i],x+w/2,y+66); ctx.fillStyle='#fff'; ctx.fillText(ROLE61[i],x+w/2,y+66);
+    ctx.fillStyle=sc; fitT59(lab,'600 #px Oswald',32,w-30); ctx.fillText(lab,x+w/2,y+118);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+function reelT61(t){
+  const KD=0.9, KL=KIDSCALE.lil, KB=KIDSCALE.baby, KV=0.8;
+  const CAR={sh:50,el:90}, IDLE={sh:60,el:24}, CB={sh:20,el:100}, UP={sh:165,el:-20}, UP2={sh:160,el:-30};
+  skyT59(t);
+  const walkIn=(x0,x,t0)=>lerp(x0,x,ease((t-t0)/2.4));
+  const walking=(t>=0.2&&t<2.9), step=Math.sin(t*11), bob=walking?Math.abs(step)*10:0;
+  const leg=(w)=>w?[{hip:18*step,knee:6},{hip:-18*step,knee:6}]:[{hip:6,knee:4},{hip:-6,knee:4}];
+  const whistle=(t>=16.6&&t<19.8), celeb=(t>=19.8);
+  // ---- Vaeh's table set (pops in after she locks TABLE)
+  setT59(470,10.8,10.55,10.7,t);
+  // ---- Unc: chair pops, he walks in, sits, leans back; leans again while whistling
+  const U=UNC61;
+  chairT60(U.cx,U.face,(t-11.7)/0.35);
+  const PU=poseT60(t,U);
+  if(PU){
+    const aU=(t<14.7)?0:(t<15.3?9*ease((t-14.7)/0.6):(t<15.8?9:(t<16.3?9*(1-ease((t-15.8)/0.5)):(t<16.9?0:9*ease(Math.min(1,(t-16.9)/0.5))))));
+    const pvx=U.cx-U.face*95*SC60;
+    ctx.save(); ctx.translate(pvx,FLOOR); ctx.rotate(rad(aU*(-U.face))); ctx.translate(-pvx,-FLOOR);
+    chairT60(U.cx,U.face,1);
+    drawGuestT60(t,U,PU,{arm:(PU.k>=1)?{sh:100,el:-10}:PU.arm, mouth:(aU>6||whistle)?'o':'smile'});
+    ctx.restore();
+    if(PU.k>=1) whistleT61(PU.x-10, PU.Yh-420*U.sk, t, 16.6, 19.8);
+  }
+  // ---- Vaeh (phone, headphones, does not look up)
+  const vx=walkIn(1330,640,0.3), vA={sh:30,el:110}, tapV=(t>=10.45&&t<11.0);
+  kidWithProp({x:vx, y:HIP_STAND-bob, face:-1, legs:leg(walking), arm:vA, arm2:tapV?{sh:104,el:-14}:undefined, mouth:'flat', style:STYLEVAEH}, KV);
+  { const hp=handT58(vx,-1,KV,vA); phoneK(hp[0],hp[1]-bob*KV,KV,true); headphonesK(vx,FLOOR-638*KV-bob*KV,KV,-1); }
+  // ---- Baby (a beat behind Lil), then Lil
+  const bx=walkIn(-260,70,0.3), lx=walkIn(-120,190,0.2), babCar=(t>=8.4), lilCar=(t>=7.6);
+  kidWithProp({x:bx, y:HIP_STAND-bob, face:1, legs:leg(walking), arm:babCar?CAR:IDLE, arm2:babCar?CAR:undefined, mouth:whistle?'o':'smile', style:STYLEBB}, KB);
+  heldChairT61(bx,1,KB,CAR,t,8.4,0.42);
+  kidWithProp({x:lx, y:HIP_STAND-bob, face:1, legs:leg(walking), arm:lilCar?CAR:IDLE, arm2:lilCar?CAR:undefined, mouth:whistle?'o':'smile', style:STYLELB}, KL);
+  heldChairT61(lx,1,KL,CAR,t,7.6,0.5);
+  if(whistle){ whistleT61(bx+10,kidHeadY(KB)-10,t,16.8,19.8); whistleT61(lx+10,kidHeadY(KL)-10,t,16.6,19.8); }
+  // ---- the cat arrives, takes TEARDOWN, falls asleep
+  if(t>=17.4){ const k=Math.min(1,(t-17.4)/1.0), cxp=lerp(1150,560,ease(k));
+    drawCat(cxp,1548,{pose:(k<1)?'trot':'sit', face:-1, t:t, s:0.6});
+    zzzT61(560-22,1548-96,t,18.6); }
+  // ---- Dad with the clipboard (front of the scene)
+  const dx=walkIn(1400,1012,0.2), dArm=celeb?UP:CB;
+  kidWithProp({x:dx, y:HIP_STAND-bob, face:-1, legs:leg(walking), arm:dArm, arm2:celeb?UP2:undefined, mouth:celeb?'smile':((t>=16.0)?'flat':'smile'), style:STYLER2}, KD);
+  if(!celeb){ const h=handT58(dx,-1,KD,CB); clipT61(h[0]-4,h[1]-14-bob*KD,-0.12,0.9); }
+  // ---- HUD board
+  boardT61(t);
+  if(t>=19.85) confettiBurst(t,19.85,540,FLOOR-640,60,2.4);
+  // ---- captions (each holds about 3 s) and speech clouds
+  if(t<3.2) captionPop(['HOSTS ARE HANDING OUT','JOBS THIS THANKSGIVING.'],300,0.05,t,46);
+  else if(t>=6.2&&t<9.4) captionPop(['LIL TAKES CHAIRS.','BABY TAKES CHAIRS TOO.'],300,6.25,t,50);
+  else if(t>=9.4&&t<12.8) captionPop(['VAEH TAKES THE TABLE.','SHE DOES NOT LOOK UP.'],300,9.45,t,48);
+  else if(t>=12.8&&t<16.0) captionPop(['UNC TAKES SUPERVISOR.','OF COURSE.'],300,12.85,t,50);
+  else if(t>=16.0&&t<19.6) captionPop(['ONE JOB IS STILL OPEN.','SUDDENLY EVERYONE IS BUSY.'],300,16.05,t,44);
+  else if(t>=19.6) captionPop(['SKIP THE JOB LIST.','WE DO SETUP AND TEARDOWN.'],300,19.65,t,44);
+  if(t>=3.2&&t<6.2) speakCloud(dx, kidHeadY(KD), ['EVERYBODY PICK','A JOB.'], 3.2, t, 44, 1000);
+  if(t>=10.6&&t<13.0) speakCloud(vx, kidHeadY(KV), ['...this is SO','embarrassing.'], 10.6, t, 44, 1000);
+  if(t>=16.4&&t<19.4) speakCloud(dx, kidHeadY(KD), ['WHO TEARS','IT DOWN?'], 16.4, t, 44, 1000);
+}
+REELS[61]=reelT61;
+SHAKES[61]=[19.85,0.25,8];
+TAGLINES[61]='YOU HOST. WE DO THE JOBS.';
+window.GAGENDS[61]=22.8;
+
