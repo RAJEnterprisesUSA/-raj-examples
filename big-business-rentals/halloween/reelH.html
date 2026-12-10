@@ -6769,6 +6769,108 @@ TAGLINES[61]='YOU HOST. WE DO THE JOBS.';
 window.GAGENDS[61]=22.8;
 
 
+
+// ---------- T62: TREND REMIX · "the wrapping paper photoshoot" (Dec 10 2026, 25.8s) ----------
+// SOCIAL pool, checked Dec 10 2026 (Google News, dated Dec 3 to Dec 9): owners are photographing their pets on a table of Christmas wrapping paper,
+// a cat and a dachshund went viral. No outlet, pet owner or account named. Ours: a table, a paper backdrop, a camera flash, three takes
+// (the cat leaves, Princess volunteers, the cat comes back and nails it), a polaroid of the winner. Vaeh shoots without looking up.
+function paperT62(x,y,w,h){
+  ctx.save(); rr(x,y,w,h,6); ctx.clip();
+  ctx.fillStyle='#f6efe0'; ctx.fillRect(x,y,w,h);
+  ctx.fillStyle='#cf2f3f';
+  for(let k=-h;k<w+h;k+=46){ ctx.beginPath(); ctx.moveTo(x+k,y); ctx.lineTo(x+k+16,y); ctx.lineTo(x+k+16-h,y+h); ctx.lineTo(x+k-h,y+h); ctx.closePath(); ctx.fill(); }
+  for(let yy=y+20;yy<y+h;yy+=62){ for(let xx=x+14+((Math.floor((yy-y)/62)%2)*23);xx<x+w;xx+=46){
+    ctx.fillStyle='#1f7a45'; ctx.beginPath(); ctx.arc(xx,yy,6,0,7); ctx.fill(); ctx.fillStyle=GOLD; ctx.beginPath(); ctx.arc(xx+16,yy+14,4,0,7); ctx.fill(); } }
+  ctx.restore();
+  ctx.lineWidth=5; ctx.strokeStyle=INK; rr(x,y,w,h,6); ctx.stroke();
+}
+function flashT62(t,t0){ const e=t-t0; if(e<0||e>0.4) return; ctx.save(); ctx.fillStyle='rgba(255,255,255,'+(0.85*(1-e/0.4))+')'; ctx.fillRect(0,0,W,H); ctx.restore(); }
+function polaroidT62(t,t0){
+  if(t<t0) return; const k=easeOutBack(Math.min(1,(t-t0)/0.45)), cx=lerp(1250,905,ease(Math.min(1,(t-t0)/0.45))), cy=700;
+  ctx.save(); ctx.translate(cx,cy); ctx.rotate(0.09*k); ctx.scale(Math.max(0.01,k),Math.max(0.01,k));
+  ctx.fillStyle='#fffdf6'; ctx.strokeStyle=INK; ctx.lineWidth=6; rr(-115,-140,230,280,10); ctx.fill(); ctx.stroke();
+  ctx.save(); rr(-95,-120,190,190,4); ctx.clip(); ctx.translate(-95,-120); paperT62(0,0,190,190); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(-95,-120,190,190); ctx.clip(); drawCat(0,62,{pose:'sit',face:-1,t:t,s:0.62}); ctx.restore();
+  ctx.fillStyle=INK; ctx.textAlign='center'; ctx.font='600 30px Oswald'; ctx.fillText('NAILED IT',0,114);
+  ctx.restore();
+}
+function reelT62(t){
+  const KP=KIDSCALE.princess, KV=0.8, AD=0.78, TOPY=FLOOR-199;
+  roomS2(t);
+  // string lights along the top of the room
+  ctx.strokeStyle='rgba(255,214,120,.5)'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(0,560); ctx.quadraticCurveTo(540,640,1080,540); ctx.stroke();
+  for(let i=1;i<10;i++){ const x=i/10*W, y=560+Math.sin(i/10*Math.PI)*70-(i/10)*20+8; ctx.fillStyle=(i%2)?'#ff5a5a':'#5ad07a'; ctx.beginPath(); ctx.arc(x,y,9,0,7); ctx.fill(); ctx.fillStyle='rgba(255,230,160,.18)'; ctx.beginPath(); ctx.arc(x,y,24,0,7); ctx.fill(); }
+  // backdrop paper unrolls (1.0 to 2.0)
+  const bk=ease((t-1.0)/1.0);
+  if(bk>0){ const bh=(TOPY-170-690)*bk; ctx.save(); paperT62(330,690,420,Math.max(4,bh)); ctx.restore();
+    ctx.fillStyle=GOLD; ctx.beginPath(); ctx.arc(350,700,9,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(730,700,9,0,7); ctx.fill();
+    ctx.fillStyle='#5a3a1c'; rr(318,676,444,22,10); ctx.fill(); }
+  // table with a paper runner (pops in 2.0)
+  if(t>=2.0){ const k=easeOutBack(Math.min(1,(t-2.0)/0.4));
+    ctx.save(); ctx.translate(540,FLOOR); ctx.scale(0.8*k,0.8*k); ctx.translate(-540,-FLOOR); drawTable(540,0,0); ctx.restore();
+    ctx.save(); ctx.translate(540,FLOOR); ctx.scale(k,k); ctx.translate(-540,-FLOOR); paperT62(540-190,TOPY-4,380,54); ctx.restore(); }
+  if(t>=2.0&&t<2.6){ ctx.save(); ctx.translate(540,1400); ctx.scale(0.55,0.55); dust(0,0,(t-2.0)/0.6); ctx.restore(); }
+  // ---- the cat: trots in, hops on (take 1), leaves; returns (take 3) and stays
+  let cat=null;
+  if(t>=6.0&&t<10.6){
+    if(t<7.2) cat={x:lerp(1150,740,ease((t-6.0)/1.2)),y:FLOOR-4,s:0.7,face:-1,pose:'trot'};
+    else if(t<7.8){ const u=(t-7.2)/0.6; cat={x:lerp(740,540,ease(u)),y:lerp(FLOOR-4,TOPY,ease(u))-4*130*u*(1-u),s:lerp(0.7,0.55,u),face:-1,pose:'trot'}; }
+    else if(t<8.5) cat={x:540,y:TOPY,s:0.55,face:-1,pose:'sit'};
+    else if(t<9.1){ const u=(t-8.5)/0.6; cat={x:lerp(540,700,ease(u)),y:lerp(TOPY,FLOOR-4,ease(u))-4*110*u*(1-u),s:lerp(0.55,0.7,u),face:1,pose:'trot'}; }
+    else cat={x:lerp(700,1250,ease((t-9.1)/1.5)),y:FLOOR-4,s:0.7,face:1,pose:'trot'};
+  } else if(t>=13.0){
+    if(t<14.0) cat={x:lerp(1250,740,ease((t-13.0)/1.0)),y:FLOOR-4,s:0.7,face:-1,pose:'trot'};
+    else if(t<14.6){ const u=(t-14.0)/0.6; cat={x:lerp(740,540,ease(u)),y:lerp(FLOOR-4,TOPY,ease(u))-4*130*u*(1-u),s:lerp(0.7,0.55,u),face:-1,pose:'trot'}; }
+    else cat={x:540,y:TOPY,s:0.55,face:-1,pose:'sit'};
+  }
+  if(cat) drawCat(cat.x,cat.y,{pose:cat.pose,face:cat.face,t:t,s:cat.s});
+  // ---- cast
+  const walkIn=(x0,x,t0,d)=>lerp(x0,x,ease((t-t0)/d));
+  const step=Math.sin(t*11), leg=(w)=>w?[{hip:18*step,knee:6},{hip:-18*step,knee:6}]:[{hip:6,knee:4},{hip:-6,knee:4}];
+  const celeb=(t>=15.5&&t<22.6);
+  // Vaeh (left): phone up, shoots every take, never looks up
+  const vx=walkIn(-250,140,0.2,1.8), vWalk=(t>=0.2&&t<2.0), vA=(t>=6.0)?{sh:80,el:12}:{sh:30,el:110};
+  kidWithProp({x:vx,face:1,legs:leg(vWalk),arm:vA,mouth:'flat',style:STYLEVAEH},KV);
+  headphonesK(vx,kidHeadY(KV),KV,1);
+  { const hp=handT58(vx,1,KV,vA); phoneK(hp[0],hp[1]-6,KV,true); }
+  // Princess: beside Dad, walks into the frame for take 2 (9.6 to 10.6), poses, walks back (12.4 to 13.2)
+  let px=walkIn(1300,800,0.4,1.8), pW=(t>=0.4&&t<2.2), pA={sh:60,el:24};
+  if(t>=9.6&&t<10.6){ px=lerp(800,540,ease(t-9.6)); pW=true; }
+  else if(t>=10.6&&t<12.4){ px=540; pA={sh:150,el:-30}; }
+  else if(t>=12.4&&t<13.2){ px=lerp(540,800,ease((t-12.4)/0.8)); pW=true; }
+  else if(t>=13.2) px=800;
+  const pFace=(t>=10.6&&t<12.4)?1:-1;
+  kidWithProp({x:px,face:pFace,legs:leg(pW),arm:pA,arm2:(t>=10.6&&t<12.4)?{sh:150,el:-30}:undefined,mouth:'smile',style:STYLEPB},KP);
+  tiaraK(px,kidHeadY(KP)+8,KP*1.3);
+  // Dad (right)
+  const dx=walkIn(1400,970,0.2,2.0), dWalk=(t>=0.2&&t<2.4);
+  kidWithProp({x:dx,face:-1,legs:leg(dWalk),arm:celeb?{sh:165,el:-20}:{sh:60,el:24},arm2:celeb?{sh:160,el:-30}:undefined,mouth:(t>=8.5&&t<9.6)?'flat':'smile',style:STYLER2},AD);
+  // ---- flashes, chip, polaroid
+  flashT62(t,8.0); flashT62(t,12.0); flashT62(t,15.5);
+  let label='READY...', col=GOLD, fillc='rgba(26,15,43,.9)';
+  if(t>=15.5){ label='TAKE 3: NAILED IT'; fillc='rgba(24,96,58,.95)'; col='#aef3c9'; }
+  else if(t>=12.0) label='TAKE 2: NOT THE CAT';
+  else if(t>=8.0) label='TAKE 1: CAT LEFT';
+  if(t>=3.2){ ctx.save(); ctx.fillStyle=fillc; ctx.strokeStyle=GOLD; ctx.lineWidth=4; rr(540-250,436,500,66,33); ctx.fill(); ctx.stroke();
+    ctx.font='600 38px Oswald'; ctx.textAlign='center'; ctx.fillStyle=(t>=15.5)?'#ffffff':col; ctx.fillText(label,540,482); ctx.restore(); }
+  polaroidT62(t,16.4);
+  if(t>=15.6) confettiBurst(t,15.6,540,FLOOR-640,60,2.4);
+  // ---- captions (each holds about 3 s) and speech clouds
+  if(t<3.2) captionPop(['EVERYBODY IS DOING THE','WRAPPING PAPER PET SHOOT.'],300,0.05,t,46);
+  else if(t>=6.2&&t<9.6) captionPop(['TAKE 1.','THE CAT LEFT.'],300,6.25,t,56);
+  else if(t>=9.6&&t<13.0) captionPop(['TAKE 2.','PRINCESS VOLUNTEERED.'],300,9.65,t,50);
+  else if(t>=13.0&&t<16.2) captionPop(['TAKE 3.','THE CAT CAME BACK.'],300,13.05,t,52);
+  else if(t>=16.2&&t<19.4) captionPop(['THE CAT NAILED IT.','VAEH DID NOT LOOK UP.'],300,16.25,t,46);
+  else if(t>=19.4) captionPop(['YOU BRING THE CAT.','WE BRING THE TABLE.'],300,19.45,t,48);
+  if(t>=3.2&&t<6.2) speakCloud(dx,kidHeadY(AD),['THE CAT WILL','NAIL IT.'],3.2,t,44,1000);
+  if(t>=10.4&&t<12.9) speakCloud(px,kidHeadY(KP),['I AM THE PET','NOW.'],10.4,t,44,1000);
+  if(t>=13.4&&t<16.0) speakCloud(vx,kidHeadY(KV),['...this is SO','embarrassing.'],13.4,t,44,1000);
+}
+REELS[62]=reelT62;
+SHAKES[62]=[15.55,0.25,7];
+TAGLINES[62]='YOU SHOOT. WE SET THE TABLE.';
+window.GAGENDS[62]=22.6;
+
 </script>
 </body></html>
 
