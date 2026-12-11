@@ -3886,3 +3886,12 @@ QA numeric only (no image viewer): no console errors, 12 frames rendered, pixel 
 FB: gen z says they want screen-free gifts... gift 3: a seat at the table. the cat took it. 🎁 (5 tags). IG: same plus delivered/set up/picked up tie, date and headcount, phone/site. TT: short. YT: "Screen-free gift #3: a seat at the table 🎁 #Shorts" (category 23).
 QUEUED all at 2026-12-11T17:00:00-08:00 (2026-12-12T01:00Z): FB 6b1c2d7f8f298016c65177c3, IG 6b1c2d7fb64bd9c0f1d75232, TT 6b1c2d80a005c256b601b078, YT 6b1c2d80493a6639d4858402.
 Note: Buffer media path needs the big-business-rentals/ prefix (first try without it failed, nothing queued). FB Reels reject first comment; none attached.
+
+## FRIDAY DEC 11 · EP. 57 THE PHOTO CORNER (8pm, FB reel + IG reel + TikTok + YouTube Short; 26s, SFX only; built and queued by Hail Dec 11 noon Vegas)
+Episode check: fb_safe held Ep46 to Ep56, no EP. 57 in log or ledger. New rig reelsD REELS[57] (ep57), build_fri11_episode.py, QA sheet daily-posts/qa_ep57_contact.png. Season Two record after this one: 11 W · 6 L.
+Story: Dad sets the Dec 19 Santa chair in a photo corner (red curtain, SANTA PHOTOS sign, string lights). Lights blink, Lil Wobbles swaps in wearing a Santa hat, Unc sits first and leans back, Tyler gag, Vaeh sigh, Mrs. Never Wrong already knew, CRACK, chair folds, Wobbles squeaks away, the extra chair slides in and holds, Princess and Baby join, Vaeh snaps the photo, Wobbles photobombs. End card: who sits in your Santa chair?
+Video fb_safe/BB_Chronicles_Ep57_ThePhotoCorner.mp4, 1080x1920, 30fps, 26.0s, audio mean -18.8 dB, max -1.2 dB. Numeric QA only (no image viewer): no console errors, caption widths 321 to 623 of 1080, pixel probes for hat and chair pass, photobomb moved to foreground after a probe showed Unc hid it. Please eyeball once.
+Host fix: fonts/ was empty again, copied from assets/fonts before rendering.
+FB: the big business chronicles ep. 57: the photo corner. ... the extra chair held. 🎅 (4 tags). IG: EP. 57 long caption ending "Who ends up in your Santa chair?" (5 tags). TT: "the wobbly chair wore a Santa hat." YT: "EP. 57: The Photo Corner 🎅 Somebody swapped the chair #Shorts" (category 23).
+QUEUED all at 2026-12-11T20:00:00-08:00 (2026-12-12T04:00Z): FB 6b1c58818f298016c65de498, IG 6b1c5881a005c256b60e742c, TT 6b1c5882b64bd9c0f1e4493a, YT 6b1c5882a005c256b60e742d. Media path fb_safe/... (no big-business-rentals prefix).
+Open manual items: FB Reels reject first comment (none attached); IG first comment unsupported by the tool.
