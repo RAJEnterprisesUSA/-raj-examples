@@ -6757,6 +6757,123 @@ function ep56(t){
 REELS[56]=ep56; SHAKES[56]=[14.55,0.2,8]; TAGLINES[56]='THE LIST GROWS. WE BRING THE CHAIRS.'; window.ENDTIMES[56]=23.5;
 
 
+// ================= EP. 57 · THE PHOTO CORNER =================
+// Dec 19 Santa photo corner. Dad sets the real chair, the lights blink, Lil Wobbles swaps in wearing a Santa hat,
+// Unc sits and leans back, the chair folds, the extra chair slides in and holds, Wobbles photobombs.
+const CX57=670;
+function backdropK57(tt){
+  const flick=(tt>=4.9&&tt<5.7), on=!(flick&&(Math.floor(tt*12)%2===0));
+  ctx.save();
+  ctx.lineWidth=8; ctx.strokeStyle=INK; ctx.fillStyle='#7a1f2e'; rr(430,FLOOR-760,480,740,14); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#8f2738'; for(let i=0;i<5;i++){ ctx.fillRect(470+i*90,FLOOR-740,34,700); }
+  ctx.strokeStyle='#E5B84B'; ctx.lineWidth=6; rr(446,FLOOR-744,448,708,10); ctx.stroke();
+  ctx.fillStyle='rgba(36,18,67,.95)'; ctx.strokeStyle='#E5B84B'; ctx.lineWidth=5; rr(500,FLOOR-840,340,70,16); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#E5B84B'; ctx.font='34px "Archivo Black"'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('SANTA PHOTOS',670,FLOOR-805);
+  const cols=['#ff5a5a','#ffd23f','#5fe3ff','#9fe24f','#ff5fb0'];
+  ctx.strokeStyle=INK; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(446,FLOOR-700); ctx.quadraticCurveTo(670,FLOOR-640,894,FLOOR-700); ctx.stroke();
+  for(let i=0;i<11;i++){ const u=i/10, x=446+448*u, y=(1-u)*(1-u)*(FLOOR-700)+2*u*(1-u)*(FLOOR-640)+u*u*(FLOOR-700);
+    ctx.fillStyle=on?cols[i%5]:'#4a4458'; ctx.strokeStyle=INK; ctx.lineWidth=4;
+    if(on){ ctx.save(); ctx.globalAlpha=0.28; ctx.beginPath(); ctx.arc(x,y+14,30,0,7); ctx.fill(); ctx.restore(); }
+    ctx.beginPath(); ctx.arc(x,y+14,13,0,7); ctx.fill(); ctx.stroke(); }
+  ctx.restore();
+}
+function santaHatK57(){
+  ctx.save(); ctx.translate(0,-160); ctx.lineWidth=6; ctx.strokeStyle=INK; ctx.fillStyle='#d62d3a';
+  ctx.beginPath(); ctx.moveTo(-62,0); ctx.quadraticCurveTo(-50,-90,40,-118); ctx.quadraticCurveTo(70,-60,62,0); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#fff'; rr(-72,-14,144,30,15); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(44,-124,17,0,7); ctx.fill(); ctx.stroke(); ctx.restore();
+}
+// red chair with a Santa hat riding the backrest (same geometry as drawChair)
+function wobblesHatK57(x,s,wob,br){
+  ctx.save(); ctx.translate(x,FLOOR); ctx.scale(s,s); ctx.translate(-x,-FLOOR);
+  drawChair(x,wob,br,br,{a:'#e05252',b:'#c94444',c:'#ef6d6d'});
+  const splay=br*38, drop=br*130;
+  ctx.translate(x,FLOOR); ctx.rotate(rad(wob));
+  ctx.translate(95-Math.sin(rad(14+splay))*185, -Math.cos(rad(14+splay))*185+drop*0.9);
+  ctx.rotate(rad(-(14+splay)*0.4+br*22)); santaHatK57();
+  ctx.restore();
+}
+function ep57(t){
+  const fz=freezeOf(t,[[15.0,15.7]]); const tt=fz?fz[0]:t;
+  ctx.save();
+  if(fz){ const z=1+0.16*easeOutBack(Math.min(1,(t-fz[0])/0.25)); ctx.translate(CX57,FLOOR-250); ctx.scale(z,z); ctx.translate(-CX57,-(FLOOR-250)); }
+  drawRoom(); miniPumpkin(1040, FLOOR+88);
+  const AS=0.78, kP=KIDSCALE.princess, kB=KIDSCALE.baby, kV=KIDSCALE.vaeh;
+  backdropK57(tt);
+  const CX=CX57, F2={legs:[{hip:8,knee:6},{hip:-6,knee:6}]};
+  // the chair phases
+  const swapped=(tt>=5.3&&tt<17.4), colT=(tt>=15.7);
+  const uncSit=(tt>=7.6&&tt<16.4), uncSit2=(tt>=17.8);
+  if(tt>=0.6&&tt<5.3){ const k=easeOutBack(Math.min(1,(tt-0.6)/0.3)); ctx.save(); ctx.translate(CX,FLOOR); ctx.scale(AS*k,AS*k); ctx.translate(-CX,-FLOOR); drawChair(CX,0,0,0); ctx.restore(); }
+  if(swapped){
+    const k=easeOutBack(Math.min(1,(tt-5.3)/0.3));
+    const cr=colT?Math.min(1,(tt-15.7)/0.25):0;
+    let a=0; if(uncSit&&!colT){ a=(tt<13.0)?(2+3*Math.sin(t*2.4)*Math.min(1,(tt-7.6)/3)):(tt<15.0?9+Math.sin(t*14)*1.0:9); } if(colT) a=9*(1-cr);
+    let wx=CX, wk=1; if(tt>=16.6){ const e=Math.min(1,(tt-16.6)/0.8); wx=lerp(CX,1450,e*e); }
+    ctx.save(); ctx.translate(wx,FLOOR); ctx.scale(AS*k,AS*k); ctx.translate(-wx,-FLOOR);
+    ctx.translate(wx+95,FLOOR); ctx.rotate(rad(a)); ctx.translate(-(wx+95),-FLOOR);
+    const brk=(tt>=16.4)?Math.max(0,1-(tt-16.4)/0.2):cr;
+    wobblesHatK57(wx,1,(tt>=16.6)?Math.sin(t*18)*4:0,brk*0.9);
+    if(uncSit){ const dropY=cr*0.85*130; drawMan(sitPose(CX-24,null,{y:HIP_SEAT+dropY, mouth:(tt>=13.0)?'o':'smile', eyes:(tt>=13.0)?'wide':undefined, arm:(colT?{sh:150,el:-20}:{sh:58,el:44})})); }
+    ctx.restore();
+  }
+  // Unc walks in, later stands, later sits on the real chair
+  if(tt>=6.8&&tt<7.6){ const x=lerp(1300,CX,(tt-6.8)/0.8); const p=walkPose(x,t,-1,undefined); delete p.style; kidWithProp(p, AS); }
+  if(tt>=16.4&&tt<17.8){ kidWithProp({x:CX-150, face:-1, legs:F2.legs, arm:{sh:150,el:-20}, mouth:(tt<17.0)?'o':'flat', eyes:(tt<17.0)?'wide':undefined}, AS); }
+  // the extra chair slides in from the left
+  if(tt>=17.2){ const k=ease(Math.min(1,(tt-17.2)/0.6)); const x=lerp(-200,CX,k);
+    ctx.save(); ctx.translate(x,FLOOR); ctx.scale(AS,AS); ctx.translate(-x,-FLOOR);
+    if(uncSit2){ ctx.translate(x+95,FLOOR); ctx.rotate(rad(2+2*Math.sin(t*2.4))); ctx.translate(-(x+95),-FLOOR); }
+    drawChair(x,0,0,0);
+    if(uncSit2) drawMan(sitPose(x-24,null,{mouth:'smile'}));
+    ctx.restore(); }
+  // WOBBLES photobomb (foreground, at Unc's feet, hat on)
+  if(tt>=18.9){ const k=easeOutBack(Math.min(1,(tt-18.9)/0.3)); wobblesHatK57(535, 0.5*k, Math.sin(t*5)*3, 0); }
+  // MRS. NEVER WRONG walks in, points, then holds up one finger
+  if(tt>=2.8){ const x=lerp(-200,290,ease((tt-2.8)/0.5));
+    const arm=(tt>=13.0&&tt<17.8)?{sh:100,el:-6}:(tt<4.7)?{sh:125,el:-20}:{sh:60,el:24};
+    kidWithProp({x:x, face:1, legs:F2.legs, arm:arm, mouth:'flat', style:STYLEW}, AS); }
+  // DAD
+  const panic=(tt>=13.0&&tt<17.0);
+  const dadArm=(tt>=0.4&&tt<2.6)?{sh:150+Math.sin(t*10)*25,el:-20}:(tt>=17.0&&tt<18.5)?{sh:150,el:-20}:{sh:60,el:24};
+  kidWithProp({x:130, face:1, legs:F2.legs, arm:dadArm, mouth:panic?'o':'smile', eyes:panic?'wide':undefined, style:STYLER2}, AS);
+  if(panic) sweat(120, kidHeadY(AS)+40, t);
+  // TYLER pops up out of nowhere
+  if(tt>=7.6){ const k=easeOutBack(Math.min(1,(tt-7.6)/0.3)); ctx.save(); ctx.translate(430,FLOOR); ctx.scale(k,k); ctx.translate(-430,-FLOOR);
+    kidWithProp({x:430, face:-1, legs:F2.legs, arm:{sh:60,el:24}, mouth:(tt>=8.8)?'flat':'smile', style:STYLET}, 0.7); ctx.restore(); }
+  // PRINCESS and BABY walk in for the photo
+  if(tt>=18.0){ const e=Math.min(1,(tt-18.0)/0.8);
+    if(e<1){ let p=walkPose(lerp(1300,860,ease(e)),t,-1,STYLEPB); kidWithProp(p,kP); tiaraK(p.x, kidHeadY(kP)+8, kP*1.3);
+      p=walkPose(lerp(1380,930,ease(e)),t,-1,STYLEBB); kidWithProp(p,kB); }
+    else { kidWithProp({x:860, face:-1, legs:[{hip:6,knee:4},{hip:-6,knee:4}], arm:{sh:150,el:-30}, mouth:'smile', style:STYLEPB}, kP); tiaraK(860, kidHeadY(kP)+8, kP*1.3);
+      kidWithProp({x:930, face:-1, legs:[{hip:8,knee:6},{hip:-6,knee:6}], arm:{sh:165,el:-20}, mouth:'smile', style:STYLEBB}, kB); } }
+  // VAEH holds the camera (her phone) and never looks up
+  vaehK(1020, kV*0.85, (tt>=19.4)?'smile':'flat');
+  ctx.restore();
+  if(t>=15.05&&t<15.7){ const kk=easeOutBack(Math.min(1,(t-15.05)/0.25)); starburst(540,900,kk*0.75,'CRACK.'); }
+  if(t>=19.4&&t<19.75){ ctx.save(); ctx.fillStyle='rgba(255,255,255,'+(0.9*(1-(t-19.4)/0.35)).toFixed(3)+')'; ctx.fillRect(0,0,W,H); ctx.restore(); }
+  if(t>=19.5) confettiBurst(t,19.5,540,FLOOR-500,60,2.4);
+  showBadge(57);
+  if(t<2.6) caption(['DEC 19 PHOTO CORNER.','THE SANTA CHAIR.'],300,1,46);
+  if(t>=2.8&&t<4.8) captionPop(['MRS. NEVER WRONG','SAYS TEST IT.'],300,2.8,t,48);
+  if(t>=4.9&&t<6.8) captionPop(['THE LIGHTS BLINKED.','NOBODY NOTICED.'],300,4.9,t,46);
+  if(t>=6.9&&t<10.0) captionPop(['UNC TESTS IT.','(LEANING BACK.)'],300,6.9,t,50);
+  if(t>=7.6&&t<9.7) speakCloud(150, kidHeadY(0.78), ['WHERE DID YOU','EVEN COME FROM?'], 7.6, t, 40, 880);   // Dad asks
+  if(t>=8.8&&t<10.9) speakCloud(430, kidHeadY(0.7), ['...im the new intern.'], 8.8, t, 40);   // Tyler answers
+  if(t>=10.1&&t<12.9) captionPop(['THE CHAIR','IS WOBBLING.'],300,10.1,t,52);
+  if(t>=11.0&&t<12.9) speakCloud(1020, kidHeadY(KIDSCALE.vaeh*0.85), ['...this is SO','embarrassing.'], 11.0, t, 40);   // Vaeh
+  if(t>=13.0&&t<14.9) captionPop(['MRS. NEVER WRONG','ALREADY KNEW.'],300,13.0,t,48);
+  if(t>=13.0&&t<14.9) speakCloud(150, kidHeadY(0.78), ['THAT IS NOT','MY CHAIR!'], 13.0, t, 42, 880);   // Dad
+  if(t>=15.8&&t<17.6) captionPop(['LIL WOBBLES','STRIKES AGAIN.'],300,15.8,t,52);
+  if(t>=17.0&&t<18.9) speakCloud(150, kidHeadY(0.78), ['THE EXTRA','CHAIR.'], 17.0, t, 42, 880);   // Dad
+  if(t>=17.8&&t<19.4) captionPop(['THE REAL CHAIR','HOLDS.'],300,17.8,t,52);
+  if(t>=18.9&&t<20.7) speakCloud(860, kidHeadY(kP), ['I AM','SANTA.'], 18.9, t, 42);   // Princess
+  if(t>=19.5&&t<21.4) captionPop(['SOMEBODY','PHOTOBOMBED.'],300,19.5,t,54);
+  if(t>=21.5&&t<23.45){ captionPop(['WHO SITS IN YOUR','SANTA CHAIR?'],300,21.5,t,52); caption(['SEASON TWO RECORD: 11 W · 6 L'],1500,(t-21.5)/0.35,30); }
+}
+REELS[57]=ep57; SHAKES[57]=[15.0,0.2,8]; TAGLINES[57]='WE SET IT. WE DELIVER IT. WE PICK IT UP.'; window.ENDTIMES[57]=23.5;
+
+
 // ================= TIKTOK CUT 1 · THE CHEAP CHAIR (11s seamless loop) =================
 // TikTok charter: punchline frame first, text in second one, ending lands on frame one.
 function tkTag(label){
