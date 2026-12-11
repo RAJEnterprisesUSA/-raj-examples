@@ -3878,3 +3878,11 @@ Rotation check: Fri = Save-Worthy slot. Prior Fridays: Fri30 (tables needed), Fr
 FB 1pm: Nobody sits all night, so how many chairs does your party really need? (math, 30/50/80 = 15/25/40, save then message date and headcount) #LasVegasEvents #PartyPlanning #HostingTips #VegasPartyRentals #PartyMath. FB first comment: follow + site.
 IG 1pm: Nobody sits all night. So how many chairs? 🪑 short math + save then message. 5 hashtags.
 QUEUED 2026-12-11T13:00-08:00 (21:00Z): FB 6b1bf4127b8c73c0b974311e, IG 6b1bf412dd9ca66b8355e18c.
+
+## FRIDAY DEC 11 · 5pm TREND REMIX #36 "THE SCREEN-FREE GIFT" (Hail, 9am Vegas, SOCIAL pool): FB/IG/TT/YT QUEUED
+Trend (Google News, checked Dec 11 2026, coverage dated Dec 7 to Dec 10): Gen Z choosing screen-free gifts, holiday meal over presents. No outlet or person named. Not a repeat of Dec 10 wrapping paper pet shoot.
+Build: halloween/reelH.html REELS[63] (reelT63), build_fri11_remix.py, QA build_fri11_remix_qa.py (daily-posts/qa_fri11_remix_contact.png). Video halloween/BB_Trend_ScreenFreeGift.mp4, 1080x1920, 30fps, 25.8s, audio mean -14.3 dB, max -1.3 dB. Cast: Dad, Vaeh, Princess, cat. Gags: Dad wraps 3 gifts, puzzle, board game, then a chair rises from the big box, Princess claims the throne, the cat takes the seat. Tagline GIVE THEM A SEAT.
+QA numeric only (no image viewer): no console errors, 12 frames rendered, pixel diffs show items and chair appear. Chair/cat placement on the table not eyeballed, please check once.
+FB: gen z says they want screen-free gifts... gift 3: a seat at the table. the cat took it. 🎁 (5 tags). IG: same plus delivered/set up/picked up tie, date and headcount, phone/site. TT: short. YT: "Screen-free gift #3: a seat at the table 🎁 #Shorts" (category 23).
+QUEUED all at 2026-12-11T17:00:00-08:00 (2026-12-12T01:00Z): FB 6b1c2d7f8f298016c65177c3, IG 6b1c2d7fb64bd9c0f1d75232, TT 6b1c2d80a005c256b601b078, YT 6b1c2d80493a6639d4858402.
+Note: Buffer media path needs the big-business-rentals/ prefix (first try without it failed, nothing queued). FB Reels reject first comment; none attached.
