@@ -3872,3 +3872,9 @@ FB: the big business chronicles ep. 56: the headcount. 36 guests on the list. li
 IG: EP. 56 long caption ending on "How much does your guest list grow once the invites go out?" TT: "the last RSVP was the cat." YT: "EP. 56: The Headcount 📋 The last RSVP was the cat #Shorts" (category 23)
 QUEUED all at 2026-12-10T20:00:00-08:00 (2026-12-11T04:00Z): FB 6b1b05d5244e24c9f78090f8, IG 6b1b05d2244e24c9f78090b6, TT 6b1b05d24095f34b4595389c, YT 6b1b05d350fca4d995298090.
 Open manual items: FB Reels reject a first comment (none attached, add by hand); IG first comment unsupported by the tool.
+
+## FRIDAY DEC 11 · 1pm SAVE-WORTHY PROMO (Hail, 5am Vegas): PARTY MATH "NOBODY SITS ALL NIGHT. HOW MANY CHAIRS?" (FB feed + IG feed, single image)
+Rotation check: Fri = Save-Worthy slot. Prior Fridays: Fri30 (tables needed), Fri13 (3 ways to seat 24), Fri20 (sq ft per guest). New angle: chairs for a mingle (50% / 60% with kids or older guests / 100% sit-down; 30/50/80/120 guests). Plum + gold, flyers2026/BB26_PartyMath_Fri11.png (1080x1350), build_fri11_partymath.py. No prices, no inventory counts, no "free", no em dashes. DOM box check only, please eyeball once.
+FB 1pm: Nobody sits all night, so how many chairs does your party really need? (math, 30/50/80 = 15/25/40, save then message date and headcount) #LasVegasEvents #PartyPlanning #HostingTips #VegasPartyRentals #PartyMath. FB first comment: follow + site.
+IG 1pm: Nobody sits all night. So how many chairs? 🪑 short math + save then message. 5 hashtags.
+QUEUED 2026-12-11T13:00-08:00 (21:00Z): FB 6b1bf4127b8c73c0b974311e, IG 6b1bf412dd9ca66b8355e18c.
