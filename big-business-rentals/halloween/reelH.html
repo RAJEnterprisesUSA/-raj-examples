@@ -6871,6 +6871,84 @@ SHAKES[62]=[15.55,0.25,7];
 TAGLINES[62]='YOU SHOOT. WE SET THE TABLE.';
 window.GAGENDS[62]=22.6;
 
+// ---- REELS[63]: Dec 11 trend remix "THE SCREEN-FREE GIFT" (Gen Z screen-free gifts, CNBC / Mercury News Dec 10 2026)
+function giftBoxT63(x,y,w,h,body,rib,t,t0){
+  const u=(t>=t0)?Math.min(1,(t-t0)/0.5):0, e=ease(u);
+  ctx.save(); ctx.lineWidth=5; ctx.strokeStyle=INK;
+  ctx.fillStyle=body; rr(x-w/2,y-h,w,h,6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=rib; ctx.fillRect(x-9,y-h+3,18,h-6);
+  ctx.save(); ctx.translate(x+e*w*0.55,y-h-e*70); ctx.rotate(e*0.7);
+  ctx.fillStyle=body; rr(-w/2-6,-26,w+12,28,6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=rib; ctx.fillRect(-9,-24,18,24);
+  ctx.beginPath(); ctx.arc(-14,-34,13,0,7); ctx.arc(14,-34,13,0,7); ctx.fill(); ctx.stroke();
+  ctx.restore(); ctx.restore();
+}
+function itemT63(kind,x,y,t,t0,t1){
+  if(t<t0||t>t1) return; const k=easeOutBack(Math.min(1,(t-t0)/0.5)), fade=Math.min(1,(t1-t)/0.3);
+  ctx.save(); ctx.globalAlpha=Math.max(0,fade); ctx.translate(x,y-130*k+Math.sin(t*5)*4); ctx.scale(k,k); ctx.lineWidth=5; ctx.strokeStyle=INK;
+  if(kind==='puzzle'){ const cs=['#e05252','#e5b84b','#4aa3df','#5ad07a','#b07be0','#ff9f43','#4aa3df','#e05252','#5ad07a'];
+    ctx.rotate(-0.12); for(let i=0;i<9;i++){ const cx=-66+(i%3)*44, cy=-66+Math.floor(i/3)*44; ctx.fillStyle=cs[i]; rr(cx-1,cy-1,44,44,6); ctx.fill(); ctx.stroke(); } }
+  else { ctx.rotate(0.1); ctx.fillStyle='#f6efe0'; rr(-84,-56,168,112,8); ctx.fill(); ctx.stroke();
+    for(let r=0;r<4;r++) for(let c=0;c<6;c++){ if((r+c)%2){ ctx.fillStyle='#1f7a45'; ctx.fillRect(-78+c*26,-50+r*25,26,25); } }
+    ctx.fillStyle='#fff'; rr(50,-82,42,42,8); ctx.fill(); ctx.stroke(); ctx.fillStyle=INK;
+    [[61,-71],[81,-71],[71,-61],[61,-51],[81,-51]].forEach(p=>{ctx.beginPath();ctx.arc(p[0],p[1],4,0,7);ctx.fill();}); }
+  ctx.restore();
+}
+function reelT63(t){
+  const KP=KIDSCALE.princess, KV=0.8, AD=0.78, TOPY=FLOOR-199;
+  roomS2(t);
+  ctx.strokeStyle='rgba(255,214,120,.5)'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(0,560); ctx.quadraticCurveTo(540,640,1080,540); ctx.stroke();
+  for(let i=1;i<10;i++){ const x=i/10*W, y=560+Math.sin(i/10*Math.PI)*70-(i/10)*20+8; ctx.fillStyle=(i%2)?'#ff5a5a':'#5ad07a'; ctx.beginPath(); ctx.arc(x,y,9,0,7); ctx.fill(); ctx.fillStyle='rgba(255,230,160,.18)'; ctx.beginPath(); ctx.arc(x,y,24,0,7); ctx.fill(); }
+  // table drops in (1.0)
+  if(t>=1.0){ const k=easeOutBack(Math.min(1,(t-1.0)/0.4));
+    ctx.save(); ctx.translate(540,FLOOR); ctx.scale(0.8*k,0.8*k); ctx.translate(-540,-FLOOR); drawTable(540,0,0); ctx.restore(); }
+  if(t>=1.0&&t<1.6){ ctx.save(); ctx.translate(540,1400); ctx.scale(0.55,0.55); dust(0,0,(t-1.0)/0.6); ctx.restore(); }
+  // three gift boxes land one by one
+  const bs=(t0)=>(t>=t0)?easeOutBack(Math.min(1,(t-t0)/0.35)):0;
+  [[400,92,86,'#e05252','#ffd96b',1.6,6.4],[680,112,96,'#4aa3df','#ffffff',2.0,9.8],[540,150,124,'#1f7a45','#e5b84b',2.4,13.0]].forEach(([x,w,h,b,r,tin,top],i)=>{
+    const k=bs(tin); if(k<=0) return; ctx.save(); ctx.translate(x,TOPY+2); ctx.scale(k,k); ctx.translate(-x,-(TOPY+2)); giftBoxT63(x,TOPY+2,w,h,b,r,t,top); ctx.restore(); });
+  itemT63('puzzle',400,TOPY-100,t,6.5,9.3);
+  itemT63('game',680,TOPY-110,t,9.9,12.5);
+  // chair rises out of the big box (13.1), stays
+  if(t>=13.1){ const u=ease(Math.min(1,(t-13.1)/0.6)), s=0.2+0.3*u; ctx.save(); ctx.translate(540,TOPY+2-125*u); ctx.scale(s,s); ctx.translate(0,-FLOOR); drawChair(0,0,0,0,{a:'#e5b84b',b:'#c99a2e',c:'#f2cd6a'}); ctx.restore(); }
+  // cat: trots in, hops onto the chair (16.2 to 17.2)
+  if(t>=15.2){ let c;
+    if(t<16.2) c={x:lerp(1250,760,ease((t-15.2)/1.0)),y:FLOOR-4,s:0.7,pose:'trot',face:-1};
+    else if(t<16.9){ const u=(t-16.2)/0.7; c={x:lerp(760,540,ease(u)),y:lerp(FLOOR-4,TOPY-225,ease(u))-4*150*u*(1-u),s:lerp(0.7,0.36,u),pose:'trot',face:-1}; }
+    else c={x:540,y:TOPY-225,s:0.36,pose:'sit',face:-1};
+    drawCat(c.x,c.y,{pose:c.pose,face:c.face,t:t,s:c.s}); }
+  // cast
+  const walkIn=(x0,x,t0,d)=>lerp(x0,x,ease((t-t0)/d));
+  const step=Math.sin(t*11), leg=(w)=>w?[{hip:18*step,knee:6},{hip:-18*step,knee:6}]:[{hip:6,knee:4},{hip:-6,knee:4}];
+  const vx=walkIn(-250,140,0.2,1.8), vWalk=(t>=0.2&&t<2.0);
+  kidWithProp({x:vx,face:1,legs:leg(vWalk),arm:{sh:30,el:110},mouth:'flat',style:STYLEVAEH},KV);
+  headphonesK(vx,kidHeadY(KV),KV,1);
+  { const hp=handT58(vx,1,KV,{sh:30,el:110}); phoneK(hp[0],hp[1]-6,KV,true); }
+  const px=walkIn(1300,820,0.4,1.8), pW=(t>=0.4&&t<2.2);
+  const prin=(t>=13.3&&t<16.2), sad=(t>=16.9);
+  kidWithProp({x:px,face:-1,legs:leg(pW),arm:prin?{sh:150,el:-30}:{sh:60,el:24},arm2:prin?{sh:150,el:-30}:undefined,mouth:sad?'flat':'smile',style:STYLEPB},KP);
+  tiaraK(px,kidHeadY(KP)+8,KP*1.3);
+  const dx=walkIn(1400,990,0.2,2.0), dWalk=(t>=0.2&&t<2.4), pt=(t>=3.2&&t<6.2);
+  kidWithProp({x:dx,face:-1,legs:leg(dWalk),arm:pt?{sh:110,el:-10}:{sh:60,el:24},mouth:'smile',style:STYLER2},AD);
+  if(t>=13.0) confettiBurst(t,13.0,540,TOPY-120,50,2.0);
+  // captions (each about 3 s) and clouds
+  if(t<3.2) captionPop(['GEN Z WANTS','SCREEN-FREE GIFTS.'],300,0.05,t,54);
+  else if(t>=6.2&&t<9.6) captionPop(['GIFT 1:','A PUZZLE.'],300,6.25,t,56);
+  else if(t>=9.6&&t<13.0) captionPop(['GIFT 2:','A BOARD GAME.'],300,9.65,t,54);
+  else if(t>=13.0&&t<16.2) captionPop(['GIFT 3:','A SEAT AT THE TABLE.'],300,13.05,t,50);
+  else if(t>=16.2&&t<19.4) captionPop(['THE CAT GOT THE SEAT.','PRINCESS WANTED IT.'],300,16.25,t,44);
+  else if(t>=19.4) captionPop(['THE MEAL BEATS THE GIFTS.','WE BRING THE CHAIRS.'],300,19.45,t,42);
+  if(t>=3.2&&t<6.2) speakCloud(dx,kidHeadY(AD),['NO SCREENS.','OPEN ONE.'],3.2,t,44,1000);
+  if(t>=10.0&&t<12.9) speakCloud(vx,kidHeadY(KV),['...this is SO','embarrassing.'],10.0,t,44,1000);
+  if(t>=13.5&&t<16.1) speakCloud(px,kidHeadY(KP),['MY THRONE.'],13.5,t,44,1000);
+  if(t>=17.2&&t<19.3) speakCloud(px,kidHeadY(KP),['THAT IS','MY THRONE.'],17.2,t,44,1000);
+}
+REELS[63]=reelT63;
+SHAKES[63]=[13.05,0.25,6];
+TAGLINES[63]='GIVE THEM A SEAT.';
+window.GAGENDS[63]=22.6;
+
+
 </script>
 </body></html>
 
