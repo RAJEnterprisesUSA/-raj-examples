@@ -3895,3 +3895,8 @@ Host fix: fonts/ was empty again, copied from assets/fonts before rendering.
 FB: the big business chronicles ep. 57: the photo corner. ... the extra chair held. 🎅 (4 tags). IG: EP. 57 long caption ending "Who ends up in your Santa chair?" (5 tags). TT: "the wobbly chair wore a Santa hat." YT: "EP. 57: The Photo Corner 🎅 Somebody swapped the chair #Shorts" (category 23).
 QUEUED all at 2026-12-11T20:00:00-08:00 (2026-12-12T04:00Z): FB 6b1c58818f298016c65de498, IG 6b1c5881a005c256b60e742c, TT 6b1c5882b64bd9c0f1e4493a, YT 6b1c5882a005c256b60e742d. Media path fb_safe/... (no big-business-rentals prefix).
 Open manual items: FB Reels reject first comment (none attached); IG first comment unsupported by the tool.
+
+## SATURDAY DEC 12 · 1pm PRICE LIST "ROUND OR RECTANGLE? IT IS $5." (Hail, 5am Vegas; FB feed + IG Story)
+Rotation check: Sat = price list. Prior: Oct 31 plain, Nov 7/14 Thanksgiving by headcount, Nov 21 drop-off vs full-service. New angle: round $15 vs rectangle $10 (owner card only; $5 gap is derived). Burgundy + gold. build_sat12_pricelist.py -> flyers2026/BB26_PriceList_Sat12.png (1080x1350) + _Story.png (1080x1920). DOM box check only, no overflow, no console errors; please eyeball once.
+FB 1pm: Round table or rectangle? difference is $5 a table; $10 / $15 / $2 / $22 set; delivered and picked up, delivery quoted; full-service from $265; message date and headcount. 5 hashtags. First comment: follow + site + phone. IG Story: image only.
+QUEUED 2026-12-12T13:00-08:00 (21:00Z): FB 6b1d45a5e4127730e160932a, IG Story 6b1d45a1669944ad5fd4aad6. Media paths need the big-business-rentals/ prefix (first try without it failed "image could not be read").
