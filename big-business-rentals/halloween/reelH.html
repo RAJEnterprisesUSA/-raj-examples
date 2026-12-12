@@ -6949,6 +6949,71 @@ TAGLINES[63]='GIVE THEM A SEAT.';
 window.GAGENDS[63]=22.6;
 
 
+
+// ---- REELS[64]: Dec 12 trend remix "THE LAVISH COMPANY PARTY" (company holiday parties are back, big budgets; Google News / NYT Dec 12 2026, no outlet named)
+function fishT64(x,y,s){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s,s); ctx.lineWidth=5; ctx.strokeStyle=INK;
+  ctx.fillStyle='#e5b84b'; ctx.beginPath(); ctx.ellipse(0,0,120,22,0,0,7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#8fc1e3'; ctx.beginPath(); ctx.ellipse(-4,-34,84,32,0,0,7); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(74,-34); ctx.lineTo(116,-62); ctx.lineTo(116,-8); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(-50,-40,9,0,7); ctx.fill(); ctx.stroke(); ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(-52,-40,3.5,0,7); ctx.fill();
+  ctx.fillStyle='#ffe35c'; ctx.beginPath(); ctx.arc(10,-60,13,0,7); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+function chandT64(x,y,t){
+  ctx.save(); ctx.lineWidth=5; ctx.strokeStyle=INK;
+  ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,y-20); ctx.stroke();
+  ctx.fillStyle='#e5b84b'; ctx.beginPath(); ctx.moveTo(x-130,y); ctx.quadraticCurveTo(x,y+60,x+130,y); ctx.lineTo(x+110,y-16); ctx.lineTo(x-110,y-16); ctx.closePath(); ctx.fill(); ctx.stroke();
+  for(let i=0;i<5;i++){ const cx=x-100+i*50; ctx.fillStyle='#fff6dc'; ctx.fillRect(cx-6,y-52,12,38); ctx.strokeRect(cx-6,y-52,12,38);
+    ctx.fillStyle='#ffd24a'; ctx.beginPath(); ctx.ellipse(cx,y-62+Math.sin(t*9+i)*2,7,12,0,0,7); ctx.fill(); }
+  ctx.fillStyle='rgba(255,255,255,.9)'; for(let i=0;i<4;i++){ const cx=x-75+i*50, dy=Math.sin(t*3+i)*3; ctx.beginPath(); ctx.moveTo(cx,y+22+dy); ctx.lineTo(cx+9,y+36+dy); ctx.lineTo(cx,y+50+dy); ctx.lineTo(cx-9,y+36+dy); ctx.closePath(); ctx.fill(); ctx.lineWidth=3; ctx.stroke(); }
+  ctx.restore();
+}
+function reelT64(t){
+  const AD=0.78, TOPY=FLOOR-199, step=Math.sin(t*11);
+  roomS2(t);
+  if(t>=1.0){ const k=easeOutBack(Math.min(1,(t-1.0)/0.4));
+    ctx.save(); ctx.translate(540,FLOOR); ctx.scale(0.8*k,0.8*k); ctx.translate(-540,-FLOOR); drawTable(540,0,0); ctx.restore(); }
+  if(t>=1.0&&t<1.6){ ctx.save(); ctx.translate(540,1400); ctx.scale(0.55,0.55); dust(0,0,(t-1.0)/0.6); ctx.restore(); }
+  // chandelier drops in (9.8)
+  if(t>=9.8){ const u=Math.min(1,(t-9.8)/0.6); chandT64(540, lerp(-80,600,easeOutBack(u)), t); }
+  // gold chairs, one by one (13.0 to 13.6)
+  [[290,13.0],[420,13.2],[660,13.4],[790,13.6]].forEach(([x,t0],i)=>{ if(t<t0) return; const k=easeOutBack(Math.min(1,(t-t0)/0.4));
+    ctx.save(); ctx.translate(x,FLOOR); ctx.scale(0.62*k,0.62*k); ctx.translate(0,-FLOOR); drawChair(0,0,0,0,{a:'#e5b84b',b:'#c99a2e',c:'#f2cd6a'}); ctx.restore(); });
+  // fish: lands on the table (6.4), later becomes Tyler's hat (16.4)
+  const tyx=880, tyOn=(t>=16.2);
+  if(t>=6.4&&!tyOn){ const k=easeOutBack(Math.min(1,(t-6.4)/0.4)); fishT64(540,TOPY+4-(1-k)*200,0.9*k); }
+  // cast
+  const walkIn=(x0,x,t0,d)=>lerp(x0,x,ease((t-t0)/d));
+  const leg=(w)=>w?[{hip:18*step,knee:6},{hip:-18*step,knee:6}]:[{hip:6,knee:4},{hip:-6,knee:4}];
+  const mx=walkIn(-250,150,0.2,1.8), mW=(t>=0.2&&t<2.0);
+  kidWithProp({x:mx,face:1,legs:leg(mW),arm:{sh:60,el:24},mouth:'flat',style:STYLEW},0.8);
+  const dx=walkIn(1400,1000,0.2,2.0), dW=(t>=0.2&&t<2.4), pt=(t>=3.2&&t<6.2);
+  kidWithProp({x:dx,face:-1,legs:leg(dW),arm:pt?{sh:110,el:-10}:{sh:60,el:24},mouth:'smile',style:STYLER2},AD);
+  if(tyOn){ const k=easeOutBack(Math.min(1,(t-16.2)/0.4));
+    ctx.save(); ctx.translate(tyx,FLOOR); ctx.scale(k,k); ctx.translate(-tyx,-FLOOR);
+    kidWithProp({x:tyx,face:-1,legs:leg(false),arm:{sh:150,el:-30},arm2:{sh:150,el:-30},mouth:'flat',style:STYLET},AD);
+    fishT64(tyx,kidHeadY(AD)-52+Math.sin(t*6)*3,0.5);
+    ctx.restore(); }
+  if(t>=13.0) confettiBurst(t,13.0,540,TOPY-150,50,2.0);
+  // captions and clouds
+  if(t<3.2) captionPop(['COMPANY HOLIDAY','PARTIES ARE BACK.'],300,0.05,t,54);
+  else if(t>=3.2&&t<6.2) captionPop(['THE BOSS SAID:','MAKE IT LAVISH.'],300,3.25,t,54);
+  else if(t>=6.2&&t<9.6) captionPop(['LAVISH 1:','A VERY FANCY FISH.'],300,6.25,t,52);
+  else if(t>=9.6&&t<13.0) captionPop(['LAVISH 2:','A CHANDELIER.'],300,9.65,t,54);
+  else if(t>=13.0&&t<16.2) captionPop(['LAVISH 3:','A SEAT FOR EVERYONE.'],300,13.05,t,50);
+  else if(t>=16.2&&t<19.4) captionPop(['TYLER TOOK','LAVISH LITERALLY.'],300,16.25,t,52);
+  else if(t>=19.4) captionPop(['THE FISH IS OPTIONAL.','THE SEATS ARE NOT.'],300,19.45,t,44);
+  if(t>=3.4&&t<6.1) speakCloud(dx,kidHeadY(AD),['YES, BOSS.'],3.4,t,44,1000);
+  if(t>=13.5&&t<16.1) speakCloud(dx,kidHeadY(AD),['NOW THAT IS','LAVISH.'],13.5,t,44,1000);
+  if(t>=16.7&&t<18.6) speakCloud(dx,kidHeadY(AD),['WHERE DID YOU','EVEN COME FROM?'],16.7,t,40,1000);
+  if(t>=18.7&&t<20.8) speakCloud(tyx,kidHeadY(AD),['...im the new intern.'],18.7,t,38,1000);
+}
+REELS[64]=reelT64;
+SHAKES[64]=[13.05,0.25,6];
+TAGLINES[64]='LAVISH STARTS WITH SEATS.';
+window.GAGENDS[64]=22.6;
+
 </script>
 </body></html>
 
