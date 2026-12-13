@@ -3916,3 +3916,9 @@ Video fb_safe/BB_Chronicles_Ep58_TheGiftTable.mp4, 1080x1920, 30fps, 26.0s, audi
 FB: the big business chronicles ep. 58: the gift table. ... the extra table is always on the truck. the cat took the best seat. 🎁 (4 tags). IG: EP. 58 long caption ending "What goes on your gift table?" (5 tags). TT: "baby carried one more gift than lil." YT: "EP. 58: The Gift Table 🎁 Baby carried one more #Shorts" (category 23).
 QUEUED all at 2026-12-12T20:00:00-08:00 (2026-12-13T04:00Z): FB 6b1da94bbc9ba00e3286a511, IG 6b1da94bf30f22d706e7198d, TT 6b1da94cbc9ba00e3286a56a, YT 6b1da94ce4127730e17ecab7. Media path fb_safe/...
 Open manual items: FB Reels reject first comment (none attached); IG first comment unsupported by tool.
+
+## SUNDAY DEC 13 · 1pm PARTY & EVENTS TIP "YOUR TABLES FIT. CAN ANYONE GET PAST THEM?" (Hail, 9am Vegas; FB feed + IG feed, single image)
+Rotation check: prior tips/party math covered sq ft per guest (Nov 20), chairs for a mingle (Dec 11), seating layouts, buffet line, ice, drinks, weather, timeline, RSVP, plus-one buffer, setup clock. New angle: walkway spacing. Rule of thumb: 24 in chair pull-out + 36 in walkway = 84 in (7 ft) between two seated rows, 60 in (5 ft) table to wall. Tape the table edges the day before. No prices, no counts, no "free", no em dashes.
+Build: build_sun13_tip.py -> flyers2026/BB26_PartyTip_Sun13.png (1080x1350, deep teal + gold). QA numeric (no image viewer): DOM boxes inside canvas, no console errors, h1 flagged overflow by scroll height only (serif descender, boxes clear). Please eyeball once.
+FB: "Your tables fit the room. The real question is whether anyone can walk past them." math + tape tip + date and headcount ask (no phone or link), 5 tags. FB first comment: follow + site. IG: short math version, phone and site, 5 tags.
+QUEUED both at 2026-12-13T13:00:00-08:00 (21:00Z): FB 6b1ecf7657640054288d6b13, IG 6b1ecf77a50980c69c61b47c.
