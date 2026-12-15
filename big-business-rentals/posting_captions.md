@@ -3928,3 +3928,8 @@ Rotation check: Mon = Price It. Last Price It Nov 23 (AI image); Dec 11 chair-co
 Build: build_mon14_priceit.py -> flyers2026/BB26_PriceIt_Mon14.png (1080x1350, navy + gold). DOM box check only, no overflow, no console errors; please eyeball once. Single image (buffer tool takes one image per post, so no carousel). No TikTok (prices on screen).
 FB: "Most party quotes come with a meter running. Ours does not." tiers + by-the-piece + date and headcount ask, 5 tags; first comment follow IG + site. IG: short version, phone + site, 5 tags.
 QUEUED both 2026-12-14T13:00:00-08:00 (21:00Z): FB 6b2020f8302960cb06544d37, IG 6b2020f9d18d03972508fdf2.
+
+## TUESDAY DEC 15 · 1pm GUESS THE THEME "70S ROLLER DISCO" (Hail, 9am Vegas; FB feed + IG feed, single image)
+Rotation check: prior GTTs Old Vegas, Dia de Muertos, Winter Wonderland, Hot Cocoa. New theme: roller disco. Clues: 1 colors (tangerine, hot pink, gold, purple), 2 black and white checker floor, 3 vinyl record + skate wheel. Reveal: FB pinned first comment, IG end of caption (IG first comment unsupported). No TikTok (single image). No prices, counts, "free", em dashes.
+Build: build_tue15_guesstheme.py -> flyers2026/BB26_GuessTheme_Tue15.png (1080x1350, purple + gold). DOM boxes in canvas, no console errors, swatch/checker pixel probes ok; not eyeballed (no viewer), please check once. Single image (buffer tool takes one image per post, so no carousel).
+QUEUED both 2026-12-15T13:00:00-08:00 (21:00Z): FB 6b2172781629a3ea57d60f19, IG 6b21727bf6b535b607983cb2.
