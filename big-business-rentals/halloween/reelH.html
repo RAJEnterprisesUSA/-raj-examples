@@ -7014,6 +7014,72 @@ SHAKES[64]=[13.05,0.25,6];
 TAGLINES[64]='LAVISH STARTS WITH SEATS.';
 window.GAGENDS[64]=22.6;
 
+
+// ---- REELS[65]: Dec 18 trend remix "THE SQUISHY CHAIR" (squishy sensory toys topping holiday wish lists, Google News Dec 15 to Dec 18 2026, no outlet, brand or product named)
+function blobT65(x,y,s,sq,col){
+  ctx.save(); ctx.translate(x,y); ctx.lineWidth=5; ctx.strokeStyle=INK; ctx.fillStyle=col;
+  const rx=46*s*(1+sq*0.32), ry=40*s*(1-sq*0.32);
+  ctx.beginPath(); ctx.ellipse(0,-ry,rx,ry,0,0,7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(-rx*0.4,-ry*1.45,rx*0.22,ry*0.14,-0.5,0,7); ctx.fill();
+  ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(-rx*0.32,-ry*1.0,3.2*s,0,7); ctx.arc(rx*0.32,-ry*1.0,3.2*s,0,7); ctx.fill();
+  ctx.lineWidth=3.5; ctx.beginPath(); ctx.arc(0,-ry*0.82,7*s,0.15,Math.PI-0.15); ctx.stroke();
+  ctx.restore();
+}
+function reelT65(t){
+  const KL=KIDSCALE.lil, KB=KIDSCALE.baby, AD=0.78, TOPY=FLOOR-199, step=Math.sin(t*11);
+  roomS2(t);
+  if(t>=1.0){ const k=easeOutBack(Math.min(1,(t-1.0)/0.4));
+    ctx.save(); ctx.translate(540,FLOOR); ctx.scale(0.8*k,0.8*k); ctx.translate(-540,-FLOOR); drawTable(540,0,0); ctx.restore(); }
+  if(t>=1.0&&t<1.6){ ctx.save(); ctx.translate(540,1400); ctx.scale(0.55,0.55); dust(0,0,(t-1.0)/0.6); ctx.restore(); }
+  const walkIn=(x0,x,t0,d)=>lerp(x0,x,ease((t-t0)/d));
+  const leg=(w)=>w?[{hip:18*step,knee:6},{hip:-18*step,knee:6}]:[{hip:6,knee:4},{hip:-6,knee:4}];
+  const sqz=(a,b,f)=>(t>=a&&t<b)?0.5+0.5*Math.sin((t-a)*f):0.1;
+  // Lil Wobbles (the cheap red chair) squishes while Baby presses (9.8 to 12.9), then leaves; our chair arrives (13.0)
+  if(t>=9.8&&t<13.2){ const kin=easeOutBack(Math.min(1,(t-9.8)/0.35)), kout=(t>=12.9)?Math.max(0,1-(t-12.9)/0.3):1;
+    const pr=(t>=10.4&&t<12.9)?Math.min(1,(t-10.4)/0.4)*(0.55+0.45*Math.sin((t-10.4)*9)):0, k=kin*kout;
+    ctx.save(); ctx.translate(790,FLOOR); ctx.scale(0.62*k*(1+0.28*pr),0.62*k*(1-0.5*pr)); ctx.translate(0,-FLOOR);
+    drawChair(0,(pr>0?Math.sin(t*16)*3:Math.sin(t*12)*5),0,0,{a:'#e05252',b:'#c94444',c:'#ef6d6d'}); ctx.restore(); }
+  if(t>=13.0){ const k=easeOutBack(Math.min(1,(t-13.0)/0.4));
+    ctx.save(); ctx.translate(790,FLOOR); ctx.scale(0.62*k,0.62*k); ctx.translate(0,-FLOOR); drawChair(0,0,0,0); ctx.restore(); }
+  // Baby's big squishy lands on the table (9.6) and stays
+  if(t>=9.6){ const u=Math.min(1,(t-9.6)/0.4); blobT65(lerp(700,560,ease(u)), lerp(TOPY-120,TOPY+2,u*u), 1.7, (u<1)?0:0.1+0.05*Math.sin(t*3), '#7fe0c0'); }
+  // Lil's squishy goes onto our chair seat (16.4 to 17.3) and sits there
+  const seatY=FLOOR-171*0.62;
+  if(t>=16.4){ const u=Math.min(1,(t-16.4)/0.9); blobT65(lerp(250,790,ease(u)), lerp(FLOOR-300,seatY+2,u*u)-60*Math.sin(Math.PI*u), 1.0, (u<1)?0:0.18, '#ff8fb8'); }
+  // cast
+  const lx=walkIn(-250,150,0.2,1.8), lW=(t>=0.2&&t<2.0);
+  const bx0=walkIn(-250,330,0.4,1.8), bW0=(t>=0.4&&t<2.2);
+  const bx=(t<8.6)?bx0:((t<9.8)?lerp(330,650,ease((t-8.6)/1.2)):((t>=14.6)?lerp(650,610,ease(Math.min(1,(t-14.6)/0.5))):650));
+  const bWalk=bW0||(t>=8.6&&t<9.8);
+  const dx=walkIn(1400,1000,0.2,2.0), dW=(t>=0.2&&t<2.4), pt=(t>=10.2&&t<12.9);
+  const armHold={sh:100,el:-20};
+  const lilHold=(t<16.4), babyHold=(t<9.6), babyPress=(t>=10.4&&t<14.6);
+  const lilArm=lilHold?armHold:{sh:60,el:24}, babyArm=(babyHold||babyPress)?armHold:{sh:60,el:24};
+  kidWithProp({x:lx,face:1,legs:leg(lW),arm:lilArm,mouth:'smile',style:STYLELB},KL);
+  if(lilHold&&t>=0.4){ const hp=handT58(lx,1,KL,lilArm); const sq=(t>=3.2&&t<6.2)?sqz(3.2,6.2,10):((t>=6.2&&t<16.4)?0.15:0.1); blobT65(hp[0]+8,hp[1]+22,1.0,sq,'#ff8fb8'); }
+  kidWithProp({x:bx,face:1,legs:leg(bWalk),arm:babyArm,mouth:(t>=14.6&&t<15.4)?'o':'smile',style:STYLEBB},KB);
+  if(babyHold&&t>=0.6){ const hp=handT58(bx,1,KB,babyArm); const big=(t>=6.2)?1.7:1.0; const sq=(t>=6.2&&t<9.6)?sqz(6.2,9.6,13):0.1; blobT65(hp[0]+8,hp[1]+(t>=6.2?34:22),big*0.9+0.1,sq,'#7fe0c0'); }
+  kidWithProp({x:dx,face:-1,legs:leg(dW),arm:pt?{sh:110,el:-10}:{sh:60,el:24},mouth:'smile',style:STYLER2},AD);
+  if(t>=13.0) confettiBurst(t,13.0,790,TOPY-100,40,2.0);
+  // captions (each about 3 s) and speech clouds
+  if(t<3.2) captionPop(['SQUISHY TOYS ARE','ON EVERY WISH LIST.'],300,0.05,t,50);
+  else if(t>=3.2&&t<6.2) captionPop(['SQUISH 1:','THE TOY.'],300,3.25,t,56);
+  else if(t>=6.2&&t<9.6) captionPop(['SQUISH 2:','THE BIG ONE.'],300,6.25,t,54);
+  else if(t>=9.6&&t<13.0) captionPop(['SQUISH 3:','A CHAIR?'],300,9.65,t,56);
+  else if(t>=13.0&&t<16.2) captionPop(['SQUISH 4:','OUR CHAIR.'],300,13.05,t,56);
+  else if(t>=16.2&&t<19.4) captionPop(['THE TOY SITS.','THE CHAIR HOLDS.'],300,16.25,t,52);
+  else if(t>=19.4) captionPop(['THE TOY IS SQUISHY.','THE CHAIR IS NOT.'],300,19.45,t,46);
+  if(t>=3.3&&t<6.1) speakCloud(lx,kidHeadY(KL),['SO SQUISHY.'],3.3,t,44,1000);
+  if(t>=6.5&&t<9.3) speakCloud(bx,kidHeadY(KB),['HARDER.'],6.5,t,44,1000);
+  if(t>=10.4&&t<12.9) speakCloud(dx,kidHeadY(AD),['THAT ONE IS','NOT A TOY.'],10.4,t,44,1000);
+  if(t>=13.6&&t<16.1) speakCloud(bx,kidHeadY(KB),["IT WON'T","SQUISH."],13.6,t,44,1000);
+  if(t>=16.5&&t<19.3) speakCloud(dx,kidHeadY(AD),["SEATS DON'T","SQUISH."],16.5,t,44,1000);
+}
+REELS[65]=reelT65;
+SHAKES[65]=[13.05,0.25,6];
+TAGLINES[65]='SQUISH THE TOY. NOT THE CHAIR.';
+window.GAGENDS[65]=22.6;
+
 </script>
 </body></html>
 
