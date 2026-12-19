@@ -6962,6 +6962,93 @@ function ep58(t){
 }
 REELS[58]=ep58; SHAKES[58]=[15.0,0.2,8]; TAGLINES[58]='WE SET IT. WE DELIVER IT. WE PICK IT UP.'; window.ENDTIMES[58]=23.5;
 
+// ================= EP. 59 · THE DOORS OPEN (Sat Dec 19, the family holiday party itself) =================
+// Competence first: the room is ready, five chairs set, everyone is seated. Dad has no seat until the extra chair arrives from the truck.
+function treeK59(x,t,k){
+  if(k<=0) return;
+  ctx.save(); ctx.translate(x,FLOOR-6); ctx.scale(k,k);
+  ctx.lineWidth=7; ctx.strokeStyle=INK; ctx.fillStyle='#6b4a2b'; ctx.fillRect(-18,-70,36,70); ctx.strokeRect(-18,-70,36,70);
+  const tiers=[[-70,-330,160],[-250,-500,126],[-420,-670,92]];
+  tiers.forEach(([yb,yt,hw])=>{ ctx.fillStyle='#2f8f4e'; ctx.beginPath(); ctx.moveTo(-hw,yb); ctx.lineTo(0,yt); ctx.lineTo(hw,yb); ctx.closePath(); ctx.fill(); ctx.stroke(); });
+  ctx.fillStyle='#ffd94d'; ctx.beginPath();
+  for(let i=0;i<10;i++){ const r=(i%2===0)?34:15, a=-Math.PI/2+i*Math.PI/5; const px=Math.cos(a)*r, py=-700+Math.sin(a)*r; if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py); }
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  const cols=['#ff5a5a','#ffd23f','#5fe3ff','#ff5fb0'];
+  let n=0;
+  tiers.forEach(([yb,yt,hw])=>{ [-0.62,-0.2,0.25,0.65].forEach((u)=>{ const lx=u*hw, ly=yb-22-(1-Math.abs(u))*(yb-yt)*0.42; const on=((n+Math.floor(t*3))%2===0);
+    ctx.fillStyle=on?cols[n%4]:'#3a2a4a'; ctx.beginPath(); ctx.arc(lx,ly,12,0,7); ctx.fill(); ctx.stroke(); n++; }); });
+  ctx.restore();
+}
+const AS59=0.62, KL59=KIDSCALE.lil*AS59, KP59=KIDSCALE.princess*AS59, KB59=KIDSCALE.baby*AS59, KT59=0.56, KV59=KIDSCALE.vaeh*0.66;
+const GUESTS59=[[330,AS59,undefined,3.0,4.4],[455,AS59,STYLEW,3.8,5.2],[550,KL59,STYLELB,4.6,5.8],[635,KP59,STYLEPB,5.4,6.6],[710,KB59,STYLEBB,6.0,7.2]];
+const CHAIRT59=[1.2,1.4,1.6,1.8,2.0], DSEAT59=880;
+function dadX59(tt){ return tt<13.8?75:lerp(75,DSEAT59+60,ease((tt-13.8)/1.1)); }
+function ep59(t){
+  const fz=freezeOf(t,[[15.3,15.9]]); const tt=fz?fz[0]:t;
+  ctx.save();
+  if(fz){ const z=1+0.14*easeOutBack(Math.min(1,(t-fz[0])/0.25)); ctx.translate(DSEAT59,FLOOR-250); ctx.scale(z,z); ctx.translate(-DSEAT59,-(FLOOR-250)); }
+  drawRoom(); miniPumpkin(1040, FLOOR+88);
+  treeK59(1010, t, easeOutBack(Math.min(1,Math.max(0,(tt-0.3)/0.4))));
+  [[420,0.5],[800,0.9]].forEach(([x,t0])=>{ const k=easeOutBack(Math.min(1,Math.max(0,(tt-t0)/0.35))); if(k<=0) return;
+    ctx.save(); ctx.translate(x,FLOOR); ctx.scale(AS59*k,AS59*k); ctx.translate(-x,-FLOOR); drawTable(x,0,0); dressedTableK(x,1); ctx.restore(); });
+  const F2={legs:[{hip:8,knee:6},{hip:-6,knee:6}]}, toast=(tt>=19.7);
+  // five chairs pop in, the guests walk in and sit
+  GUESTS59.forEach((g,i)=>{ const [cx,s,sty,a,b]=g;
+    const ck=easeOutBack(Math.min(1,Math.max(0,(tt-CHAIRT59[i])/0.3)));
+    if(ck>0){ ctx.save(); ctx.translate(cx,FLOOR); ctx.scale(s*ck,s*ck); ctx.translate(-cx,-FLOOR);
+      if(i===0&&tt>b){ const a2=2+3*Math.sin(t*2.4)*Math.min(1,(tt-b)/3); ctx.translate(cx+95,FLOOR); ctx.rotate(rad(a2)); ctx.translate(-(cx+95),-FLOOR); }
+      drawChair(cx,0,0,0);
+      if(tt>=b-0.3){ const k=Math.min(1,(tt-(b-0.3))/0.3); const p=quickSit(cx,k,sty);
+        if(i===1){ p.mouth='flat'; if(tt>=12.6&&tt<14.6) p.arm={sh:100,el:-6}; }
+        if(toast) { p.arm={sh:150,el:-20}; p.mouth='smile'; }
+        drawMan(p);
+        if(i===3){ tiaraK(p.x-95, HIP_SEAT-388+8, 1.3); } }
+      ctx.restore(); }
+    if(tt>=a&&tt<b-0.3){ const p=walkPose(lerp(1300,cx+60,ease((tt-a)/(b-0.3-a))),t,-1,sty); if(!sty) delete p.style; kidWithProp(p,s);
+      if(i===3) tiaraK(p.x, kidHeadY(s)+8, s*1.3); } });
+  // DAD: waves in the guests, has no seat, walks to the extra chair
+  const noSeat=(tt>=11.7&&tt<13.8);
+  if(tt>=13.9){ const k=ease(Math.min(1,(tt-13.9)/0.9)); const x=lerp(1450,DSEAT59,k);
+    ctx.save(); ctx.translate(x,FLOOR); ctx.scale(AS59,AS59); ctx.translate(-x,-FLOOR); drawChair(x,0,0,0);
+    if(tt>=14.9){ const kk=Math.min(1,(tt-14.9)/0.4); const p=quickSit(DSEAT59,kk,STYLER2); if(toast) p.arm={sh:150,el:-20}; p.mouth='smile'; drawMan(p); }
+    ctx.restore(); }
+  if(tt<14.9){ const dx=dadX59(tt);
+    const arm=(tt>=0.4&&tt<2.6)?{sh:150+Math.sin(t*10)*25,el:-20}:(tt>=3.0&&tt<4.6)?{sh:130,el:-20}:{sh:60,el:24};
+    if(tt<13.8) kidWithProp({x:dx, face:1, legs:F2.legs, arm:arm, mouth:noSeat?'o':'smile', eyes:noSeat?'wide':undefined, style:STYLER2}, AS59);
+    else { const p=walkPose(dx,t,1,STYLER2); kidWithProp(p,AS59); }
+    if(noSeat) sweat(dx-10, kidHeadY(AS59)+40, t); }
+  // TYLER pops up out of nowhere, then pops away
+  if(tt>=9.6&&tt<14.1){ const k=easeOutBack(Math.min(1,(tt-9.6)/0.3))*(1-Math.min(1,Math.max(0,(tt-13.8)/0.3))); ctx.save(); ctx.translate(205,FLOOR); ctx.scale(k,k); ctx.translate(-205,-FLOOR);
+    kidWithProp({x:205, face:-1, legs:F2.legs, arm:{sh:60,el:24}, mouth:(tt>=10.8)?'flat':'smile', style:STYLET}, KT59); ctx.restore(); }
+  // VAEH, phone up, never looks up
+  vaehK(1030, KV59, toast?'smile':'flat');
+  // THE CAT trots in from the right and sits on the table when Princess says so
+  if(tt>=16.2){ const gy=FLOOR-246*AS59-2; const k=Math.min(1,(tt-16.2)/0.9);
+    if(k<1){ const hop=Math.sin(k*Math.PI)*60; drawCatD(lerp(1300,750,k), lerp(FLOOR-4, gy, Math.max(0,(k-0.6)/0.4))-hop, {pose:'trot', face:-1, t:t}); }
+    else drawCatD(750, gy, {pose:'sit', face:-1, t:t, s:1.1}); }
+  ctx.restore();
+  if(t>=15.4&&t<16.0){ const kk=easeOutBack(Math.min(1,(t-15.4)/0.25)); starburst(540,900,kk*0.75,'SEATED.'); }
+  if(t>=19.8) confettiBurst(t,19.8,540,FLOOR-700,60,2.4);
+  showBadge(59);
+  if(t<2.6) caption(['DEC 19. DOORS OPEN.','THE ROOM IS READY.'],300,1,46);
+  if(t>=2.8&&t<7.5) captionPop(['THE GUESTS ARRIVE.','EVERYBODY SITS.'],300,2.8,t,48);
+  if(t>=3.0&&t<4.9) speakCloud(150, kidHeadY(AS59), ['WELCOME!'], 3.0, t, 44, 880);   // Dad
+  if(t>=6.6&&t<8.2) speakCloud(635, kidHeadY(KP59), ['MY THRONE.'], 6.6, t, 40);   // Princess
+  if(t>=7.6&&t<9.5) captionPop(['EVERY SEAT','IS TAKEN.'],300,7.6,t,52);
+  if(t>=8.2&&t<9.6) speakCloud(710, kidHeadY(KB59), ['ME TOO.'], 8.2, t, 40);   // Baby
+  if(t>=9.6&&t<11.5) speakCloud(150, kidHeadY(AS59), ['WHERE DID YOU','EVEN COME FROM?'], 9.6, t, 40, 880);   // Dad asks
+  if(t>=11.6&&t<13.5) speakCloud(205, kidHeadY(KT59), ['...im the new intern.'], 11.6, t, 40);   // Tyler
+  if(t>=11.7&&t<13.9) captionPop(['DAD HAS','NO SEAT.'],300,11.7,t,52);
+  if(t>=12.6&&t<14.5) speakCloud(1030, kidHeadY(KV59), ['...this is SO','embarrassing.'], 12.6, t, 40);   // Vaeh
+  if(t>=13.9&&t<15.7) speakCloud(dadX59(t), kidHeadY(AS59), ['THE EXTRA','CHAIR.'], 13.9, t, 42, 880);   // Dad
+  if(t>=16.0&&t<17.6) captionPop(['MRS. NEVER WRONG','ALREADY KNEW.'],300,16.0,t,48);
+  if(t>=16.6&&t<18.3) speakCloud(635, kidHeadY(KP59), ['SIT.'], 16.6, t, 44);   // Princess to the cat
+  if(t>=17.7&&t<19.6) captionPop(['THE CAT','ALLOWED IT.'],300,17.7,t,52);
+  if(t>=19.7&&t<21.4) captionPop(['HAPPY HOLIDAYS FROM','THE WHOLE FAMILY.'],300,19.7,t,46);
+  if(t>=21.5&&t<23.45){ captionPop(['WHO SITS NEXT TO YOU','AT HOLIDAY DINNER?'],300,21.5,t,48); caption(['SEASON TWO RECORD: 13 W · 6 L'],1500,(t-21.5)/0.35,30); }
+}
+REELS[59]=ep59; SHAKES[59]=[15.3,0.2,8]; TAGLINES[59]='THE EXTRA CHAIR IS ALWAYS ON THE TRUCK.'; window.ENDTIMES[59]=23.5;
+
 
 // ================= TIKTOK CUT 1 · THE CHEAP CHAIR (11s seamless loop) =================
 // TikTok charter: punchline frame first, text in second one, ending lands on frame one.
