@@ -69,7 +69,7 @@ def render_qa(name, body, size, extra_css):
         pg.goto('file://' + str(f))
         pg.wait_for_function("document.fonts.status==='loaded'")
         pg.wait_for_timeout(500)
-        QA['boxes'] = pg.evaluate("""() => [...document.querySelectorAll('.h1,.sub,.strip,.row,.sg,.note,.contact')].map(e => {const b = e.getBoundingClientRect(); return [e.className, Math.round(b.left), Math.round(b.top), Math.round(b.right), Math.round(b.bottom), (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) ? 'OVERFLOW' : '']})""")
+        QA['boxes'] = pg.evaluate("""() => [...document.querySelectorAll('.h1,.sub,.step,.note,.contact')].map(e => {const b = e.getBoundingClientRect(); return [e.className, Math.round(b.left), Math.round(b.top), Math.round(b.right), Math.round(b.bottom), (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) ? 'OVERFLOW' : '']})""")
         QA['console_errors'] = errs
         tmp = F.OUT / f'{name}.2x.png'
         pg.screenshot(path=str(tmp))
