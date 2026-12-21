@@ -3966,3 +3966,9 @@ Rotation check: prior tips covered sq ft per guest, chairs for a mingle, seating
 Build: build_sun20_tip.py -> flyers2026/BB26_PartyTip_Sun20.png (1080x1350, plum + gold). Reuses render_qa from build_sun13_tip.py (its QA selector list was changed to .h1,.sub,.step,.note,.contact). QA numeric only (no image viewer): all boxes inside canvas, note bottom 1094 vs contact top 1148, no console errors, h1 flagged overflow by scroll height only (serif descender, as Dec 13). Please eyeball once.
 FB: "Your tables fit the room. Will they fit through the gate?" 4 checks + date and headcount ask, 5 tags. FB first comment: follow + site. IG: short version, phone and site, 5 tags.
 QUEUED both 2026-12-20T13:00:00-08:00 (21:00Z): FB 6b2809c878d95f3ab2016933, IG 6b2809c9c7a6e541bd4dc1a9.
+
+## MONDAY DEC 21 · 1pm PRICE IT "SEAT THE WHOLE TABLE FOR $64" (Hail, 9am Vegas; FB feed + IG feed, single image)
+Rotation check: Mon = Price It. Dec 14 was package tiers + by-the-piece strip; Nov 23 AI corporate loft. New angle: holiday dinner seat math (2/4/6 sets for 12/24/36 guests at $16 a set) plus add-on strip (table cover $2, chair cover $1.50, extra day $75, lit photo station $195). PRICES PULLED LIVE Dec 21 from bigbusinesspartyrentals.com/packages-and-pricing/. No inventory counts, no "free", no em dashes, no phone or links in captions.
+Build: build_mon21_priceit.py (adapted from mon14) -> flyers2026/BB26_PriceIt_Mon21.png (1080x1350, navy + gold). DOM box check, no console errors, fixed unformatted tag bug; not eyeballed (no viewer), please check once. No TikTok (prices on screen).
+FB: "Quick math for the holiday dinner table." sets math + add-ons + date and headcount ask, 5 tags; first comment standard IG cross-link. IG: short version, no phone or links, 5 tags.
+QUEUED both 2026-12-21T13:00:00-08:00 (21:00Z): FB 6b295b6f2afdec9490b71090, IG 6b295b6f2afdec9490b713ba.
