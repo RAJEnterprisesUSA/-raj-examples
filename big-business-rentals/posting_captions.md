@@ -3972,3 +3972,8 @@ Rotation check: Mon = Price It. Dec 14 was package tiers + by-the-piece strip; N
 Build: build_mon21_priceit.py (adapted from mon14) -> flyers2026/BB26_PriceIt_Mon21.png (1080x1350, navy + gold). DOM box check, no console errors, fixed unformatted tag bug; not eyeballed (no viewer), please check once. No TikTok (prices on screen).
 FB: "Quick math for the holiday dinner table." sets math + add-ons + date and headcount ask, 5 tags; first comment standard IG cross-link. IG: short version, no phone or links, 5 tags.
 QUEUED both 2026-12-21T13:00:00-08:00 (21:00Z): FB 6b295b6f2afdec9490b71090, IG 6b295b6f2afdec9490b713ba.
+
+## TUESDAY DEC 22 · 1pm GUESS THE THEME "1920S ART DECO NEW YEAR'S EVE" (Hail, 9am Vegas; FB feed + IG feed, single image)
+Rotation check: prior GTTs Old Vegas, Dia de Muertos, Winter Wonderland, Hot Cocoa, 70s Roller Disco (Dec 15). New theme, ties to Thu Dec 31. Clues: 1 colors (black, gold, champagne, ivory), 2 art deco sunburst fan, 3 stacked coupe glasses + feather plume. Reveal: FB pinned first comment, IG end of caption. No TikTok (single image). No prices, counts, "free", em dashes.
+Build: build_tue22_guesstheme.py (adapted from tue15) -> flyers2026/BB26_GuessTheme_Tue22.png (1080x1350, near-black + gold, 3 tall clue columns). DOM boxes in canvas, no console errors, color pixel probes ok; not eyeballed (no viewer), please check once.
+QUEUED both 2026-12-22T13:00:00-08:00 (21:00Z): FB 6b2aace19df8fab155228e22, IG 6b2aace5ce5e577950454369.
