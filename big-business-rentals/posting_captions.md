@@ -3977,3 +3977,8 @@ QUEUED both 2026-12-21T13:00:00-08:00 (21:00Z): FB 6b295b6f2afdec9490b71090, IG 
 Rotation check: prior GTTs Old Vegas, Dia de Muertos, Winter Wonderland, Hot Cocoa, 70s Roller Disco (Dec 15). New theme, ties to Thu Dec 31. Clues: 1 colors (black, gold, champagne, ivory), 2 art deco sunburst fan, 3 stacked coupe glasses + feather plume. Reveal: FB pinned first comment, IG end of caption. No TikTok (single image). No prices, counts, "free", em dashes.
 Build: build_tue22_guesstheme.py (adapted from tue15) -> flyers2026/BB26_GuessTheme_Tue22.png (1080x1350, near-black + gold, 3 tall clue columns). DOM boxes in canvas, no console errors, color pixel probes ok; not eyeballed (no viewer), please check once.
 QUEUED both 2026-12-22T13:00:00-08:00 (21:00Z): FB 6b2aace19df8fab155228e22, IG 6b2aace5ce5e577950454369.
+
+## WEDNESDAY DEC 23 · 1pm REFERRAL FLYER "BE THE FRIEND WHO KNOWS WHO TO CALL" (Hail, 10am Vegas; FB feed + IG Story)
+Rotation check: Wed = Referral. Audiences used: coordinators, caterers, florists, realtors, officiants (Dec 16), older profession run. New angle: general hosts, friends, neighbors (group chat framing). No teacher or school targeting. Emerald + gold. Images flyers2026/BB26_Referral_Wed23.png (1080x1350) + _Story.png (1080x1920), build_wed23_referral.py (from wed16). Fine print verbatim plus FTC line. DOM check: fine print above contact bar, no overflow; not eyeballed (no viewer), please check once.
+FB: "Every group chat has one person who knows who to call. Be that person." up to $100 size-based, no limit, paid after event, FTC sentence, 5 tags; first comment follow + site. IG Story: image only. No TikTok (flyer).
+QUEUED both 2026-12-23T13:00:00-08:00 (21:00Z): FB 6b2bfe59c2a283d4c66656c2, IG Story 6b2bfe5cc2a283d4c6665a3c.
