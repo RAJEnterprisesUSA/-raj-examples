@@ -7080,6 +7080,87 @@ SHAKES[65]=[13.05,0.25,6];
 TAGLINES[65]='SQUISH THE TOY. NOT THE CHAIR.';
 window.GAGENDS[65]=22.6;
 
+// ---- REELS[66]: Dec 25 trend remix "THE PORCH GOOSE" (porch geese in seasonal outfits, local news Dec 23 to Dec 24 2026, no outlet, brand or product named; goose is original concrete-statue art)
+function gooseT66(x,y,s,face,hat,k,seated){
+  ctx.save(); ctx.translate(x,y); ctx.scale(face*s,s); ctx.lineJoin='round'; ctx.lineCap='round'; ctx.lineWidth=5; ctx.strokeStyle=INK;
+  const G='#cfcac0', G2='#b3aea3', OR='#ee9a3a';
+  ctx.fillStyle='#9d988e'; rr(-84,-14,176,14,5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=OR; rr(-26,-72,16,62,6); ctx.fill(); ctx.stroke(); rr(28,-72,16,62,6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=G; ctx.beginPath(); ctx.moveTo(-84,-160); ctx.lineTo(-156,-196); ctx.lineTo(-98,-106); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0,-135,100,68,0,0,7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=G2; ctx.beginPath(); ctx.ellipse(-6,-132,58,34,-0.2,0,7); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(55,-170); ctx.quadraticCurveTo(105,-215,88,-310); ctx.lineWidth=46; ctx.strokeStyle=INK; ctx.stroke();
+  ctx.lineWidth=36; ctx.strokeStyle=G; ctx.stroke(); ctx.lineWidth=5; ctx.strokeStyle=INK;
+  ctx.fillStyle=G; ctx.beginPath(); ctx.ellipse(92,-322,38,29,0,0,7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=OR; ctx.beginPath(); ctx.moveTo(122,-332); ctx.lineTo(172,-316); ctx.lineTo(124,-304); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(102,-331,4.5,0,7); ctx.fill();
+  ctx.fillStyle='rgba(255,120,140,.55)'; ctx.beginPath(); ctx.ellipse(96,-312,9,6,0,0,7); ctx.fill();
+  // outfit: 1 santa, 2 winter, 3 new year's eve (pops in from its head anchor)
+  if(hat>0){ ctx.save(); ctx.translate(92,-322); ctx.scale(k,k); ctx.translate(-92,322); ctx.lineWidth=5; ctx.strokeStyle=INK;
+    if(hat===1){ ctx.fillStyle='#d8403c'; ctx.beginPath(); ctx.moveTo(60,-342); ctx.lineTo(124,-342); ctx.quadraticCurveTo(100,-400,62,-412); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#fff'; rr(54,-354,76,17,8); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(60,-414,11,0,7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#d8403c'; rr(66,-256,50,21,9); ctx.fill(); ctx.stroke(); rr(96,-242,17,46,7); ctx.fill(); ctx.stroke(); }
+    else if(hat===2){ ctx.fillStyle='#4aa3df'; ctx.beginPath(); ctx.ellipse(92,-340,40,36,0,Math.PI,0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#2f7fb8'; rr(50,-346,84,16,7); ctx.fill(); ctx.stroke(); ctx.fillStyle='#ffd23f'; ctx.beginPath(); ctx.arc(92,-380,10,0,7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#3fae6a'; rr(66,-256,50,21,9); ctx.fill(); ctx.stroke(); rr(96,-242,17,46,7); ctx.fill(); ctx.stroke(); }
+    else { ctx.fillStyle='#e5b84b'; ctx.beginPath(); ctx.moveTo(70,-344); ctx.lineTo(116,-344); ctx.lineTo(94,-430); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#fff3c4'; [[88,-372],[100,-394],[96,-358]].forEach(p=>{ctx.beginPath(); ctx.arc(p[0],p[1],4.5,0,7); ctx.fill();});
+      ctx.fillStyle='#ffd23f'; ctx.beginPath(); ctx.arc(94,-434,9,0,7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#241a10'; ctx.beginPath(); ctx.moveTo(91,-244); ctx.lineTo(64,-260); ctx.lineTo(64,-228); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(91,-244); ctx.lineTo(118,-260); ctx.lineTo(118,-228); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#e5b84b'; ctx.beginPath(); ctx.arc(91,-244,8,0,7); ctx.fill(); ctx.stroke(); }
+    ctx.restore(); }
+  ctx.restore();
+}
+function reelT66(t){
+  const KP=KIDSCALE.princess, AD=0.78, step=Math.sin(t*11);
+  roomS2(t);
+  const walkIn=(x0,x,t0,d)=>lerp(x0,x,ease((t-t0)/d));
+  const leg=(w)=>w?[{hip:18*step,knee:6},{hip:-18*step,knee:6}]:[{hip:6,knee:4},{hip:-6,knee:4}];
+  // porch mat
+  ctx.fillStyle='#7a5c3a'; ctx.strokeStyle=INK; ctx.lineWidth=5; rr(440,FLOOR-6,300,18,7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#a47e52'; ctx.fillRect(460,FLOOR-1,260,5);
+  // our chair arrives (13.0)
+  const seatY=FLOOR-171*0.62;
+  if(t>=13.0){ const k=easeOutBack(Math.min(1,(t-13.0)/0.4));
+    ctx.save(); ctx.translate(850,FLOOR); ctx.scale(0.62*k,0.62*k); ctx.translate(0,-FLOOR); drawChair(0,0,0,0); ctx.restore(); }
+  // goose: pops in (0.8), stands on the mat, hops onto the chair (14.0 to 14.9) and sits there
+  const outfit=(t<3.5)?0:((t<6.5)?1:((t<9.9)?2:3)), t0o=[0,3.5,6.5,9.9][outfit];
+  const hk=outfit?easeOutBack(Math.min(1,(t-t0o)/0.35)):1;
+  if(t>=0.8){
+    if(t<14.0){ const k=easeOutBack(Math.min(1,(t-0.8)/0.4)); const w=(outfit>0&&t-t0o<0.5)?Math.sin((t-t0o)*20)*0.03:0;
+      gooseT66(590,FLOOR-4,1.1*k,-1,outfit,hk,false); }
+    else if(t<14.9){ const u=(t-14.0)/0.9, e=ease(u); const gx=lerp(590,850,e), gy=lerp(FLOOR-4,seatY+2,e)-230*Math.sin(Math.PI*u), gs=lerp(1.1,0.5,e);
+      gooseT66(gx,gy,gs,-1,3,1,false); }
+    else gooseT66(850,seatY+2+Math.sin(t*3)*1.5,0.5,-1,3,1,true); }
+  if(t>=0.8&&t<1.5){ ctx.save(); ctx.translate(590,FLOOR-30); ctx.scale(0.55,0.55); dust(0,0,(t-0.8)/0.7); ctx.restore(); }
+  // cast
+  const px=walkIn(-250,250,0.2,1.8), pW=(t>=0.2&&t<2.0);
+  const dress=(t>=3.2&&t<4.0)||(t>=6.2&&t<7.0)||(t>=9.6&&t<10.4);
+  kidWithProp({x:px,face:1,legs:leg(pW),arm:dress?{sh:150,el:-30}:{sh:60,el:24},mouth:(t>=13.4&&t<14.2)?'o':'smile',style:STYLEPB},KP);
+  tiaraK(px,kidHeadY(KP)+8,KP*1.3);
+  const dx=walkIn(1400,1020,0.2,2.0), dW=(t>=0.2&&t<2.4), pt=(t>=12.6&&t<13.8)||(t>=16.4&&t<18.6);
+  kidWithProp({x:dx,face:-1,legs:leg(dW),arm:pt?{sh:110,el:-10}:{sh:60,el:24},mouth:'smile',style:STYLER2},AD);
+  if(t>=14.9&&t<17.2) confettiBurst(t,14.9,850,seatY-190,40,2.0);
+  // captions (each about 3 s) and speech clouds
+  if(t<3.2) captionPop(['PORCH GEESE ARE BACK.','THEY ALL GET OUTFITS.'],300,0.05,t,46);
+  else if(t>=3.2&&t<6.2) captionPop(['OUTFIT 1:','SANTA.'],300,3.25,t,56);
+  else if(t>=6.2&&t<9.6) captionPop(['OUTFIT 2:','WINTER.'],300,6.25,t,56);
+  else if(t>=9.6&&t<13.0) captionPop(['OUTFIT 3:',"NEW YEAR'S EVE."],300,9.65,t,54);
+  else if(t>=13.0&&t<16.2) captionPop(['OUTFIT 4:','A CHAIR.'],300,13.05,t,56);
+  else if(t>=16.2&&t<19.4) captionPop(['THE GOOSE IS SEATED.','ARE YOUR GUESTS?'],300,16.25,t,46);
+  else if(t>=19.4) captionPop(['DRESS THE GOOSE.','SEAT THE GUESTS.'],300,19.45,t,50);
+  if(t>=3.6&&t<6.1) speakCloud(px,kidHeadY(KP),['SO FESTIVE.'],3.6,t,44,1000);
+  if(t>=6.8&&t<9.5) speakCloud(px,kidHeadY(KP),['THE COZY LOOK.'],6.8,t,44,1000);
+  if(t>=10.2&&t<12.9) speakCloud(px,kidHeadY(KP),['NEW YEAR,','NEW GOOSE.'],10.2,t,44,1000);
+  if(t>=13.5&&t<16.1) speakCloud(px,kidHeadY(KP),['THE GOOSE GOT','A CHAIR?!'],13.5,t,44,1000);
+  if(t>=16.6&&t<19.3) speakCloud(dx,kidHeadY(AD),['EVERY GUEST','GETS ONE TOO.'],16.6,t,44,1000);
+}
+REELS[66]=reelT66;
+SHAKES[66]=[14.9,0.2,5];
+TAGLINES[66]='DRESS THE GOOSE. SEAT THE GUESTS.';
+window.GAGENDS[66]=22.6;
+
 </script>
 </body></html>
 
