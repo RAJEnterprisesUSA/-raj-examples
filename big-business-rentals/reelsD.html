@@ -7049,6 +7049,104 @@ function ep59(t){
 }
 REELS[59]=ep59; SHAKES[59]=[15.3,0.2,8]; TAGLINES[59]='THE EXTRA CHAIR IS ALWAYS ON THE TRUCK.'; window.ENDTIMES[59]=23.5;
 
+// ================= EP. 60 · THE MORNING AFTER (Sat Dec 26, pickup day; Season Two record 13 W · 7 L) =================
+// Competence first: the crew picks up every chair, six of six. Dad loses the side battle: the cat takes the best seat (the top of the stack).
+const AS60=0.62, KL60=KIDSCALE.lil*AS60, KB60=KIDSCALE.baby*AS60, KT60=0.56, KV60=KIDSCALE.vaeh*0.66;
+const STACKX60=215, DROPX60=310, UNCX60=880;
+const CH60=[[330,4.0],[455,4.8],[550,6.6],[635,12.6],[710,12.6]];
+const DROPS60=[[5.0,1],[5.9,1],[7.9,1],[14.0,2],[17.0,1]];
+const CARR60=[
+  {sty:STYLELB,s:KL60,in:[2.6,3.8],px:395,pick:4.0,drop:5.0,out:[5.0,6.6],xe:1400,n:1},
+  {sty:STYLEBB,s:KB60,in:[3.2,4.6],px:520,pick:4.8,drop:5.9,out:[5.9,7.5],xe:1400,n:1},
+  {sty:STYLEW,s:AS60,in:[5.2,6.4],px:615,pick:6.6,drop:7.9,out:[7.9,9.0],xe:440,n:1,stay:true},
+  {sty:STYLET,s:KT60,in:[8.6,8.9],px:760,pick:12.6,drop:14.0,out:[14.0,15.4],xe:1400,n:2,pop:true}];
+function nStack60(tt){ let n=0; DROPS60.forEach(([t0,k])=>{ if(tt>=t0) n+=k; }); return n; }
+function uncX60(tt){ return lerp(940,DROPX60,ease(Math.min(1,Math.max(0,(tt-14.5)/2.5)))); }
+function chairProp60(n,flip){ return x=>{ for(let j=0;j<n;j++){ ctx.save();
+  if(flip){ ctx.translate(x+10,HIP_STAND-440-79); ctx.rotate(Math.PI); drawMiniChair(0,79,0.9); }
+  else drawMiniChair(x+10,HIP_STAND-440-j*26,0.9); ctx.restore(); } }; }
+function carr60(c,tt,t){
+  const F2=[{hip:8,knee:6},{hip:-6,knee:6}]; let p, prop;
+  if(tt<c.in[0]) return;
+  if(tt<c.pick){
+    const k=ease(Math.min(1,(tt-c.in[0])/(c.in[1]-c.in[0]))); let x=lerp(1300,c.px,k);
+    if(c.pop){ const kk=easeOutBack(Math.min(1,(tt-c.in[0])/0.3)); ctx.save(); ctx.translate(c.px,FLOOR); ctx.scale(kk,kk); ctx.translate(-c.px,-FLOOR);
+      kidWithProp({x:c.px, face:-1, legs:F2, arm:{sh:60,el:24}, mouth:(tt>=9.6)?'flat':'smile', style:c.sty}, c.s); ctx.restore(); return; }
+    p=(tt<c.in[1])?walkPose(x,t,-1,c.sty):{x:x, face:-1, legs:F2, arm:{sh:60,el:24}, mouth:'smile', style:c.sty};
+  } else if(tt<c.drop){
+    const x=lerp(c.px,DROPX60,ease((tt-c.pick)/(c.drop-c.pick)));
+    p=Object.assign(walkPose(x,t,-1,c.sty),{arm:{sh:170,el:-10},arm2:{sh:170,el:-10}}); prop=chairProp60(c.n,false);
+  } else if(tt<c.out[1]){
+    p=walkPose(lerp(DROPX60,c.xe,ease((tt-c.out[0])/(c.out[1]-c.out[0]))),t,1,c.sty);
+  } else if(c.stay){ p={x:c.xe, face:-1, legs:F2, arm:{sh:60,el:24}, mouth:'flat', style:c.sty}; }
+  else return;
+  if(!c.sty) delete p.style;
+  kidWithProp(p,c.s,prop);
+}
+function ep60(t){
+  const fz=freezeOf(t,[[17.0,17.6]]); const tt=fz?fz[0]:t;
+  ctx.save();
+  if(fz){ const z=1+0.16*easeOutBack(Math.min(1,(t-fz[0])/0.25)); ctx.translate(STACKX60+120,FLOOR-250); ctx.scale(z,z); ctx.translate(-(STACKX60+120),-(FLOOR-250)); }
+  drawRoom(); miniPumpkin(1040, FLOOR+88);
+  treeK59(1010, t, easeOutBack(Math.min(1,Math.max(0,(tt-0.3)/0.4))));
+  // confetti litter from the party
+  for(let i=0;i<26;i++){ const x=60+((i*397)%960), y=FLOOR+14+((i*53)%60); ctx.fillStyle=['#ff5a5a','#ffd23f','#5fe3ff','#ff5fb0'][i%4]; ctx.save(); ctx.translate(x,y); ctx.rotate(i); ctx.fillRect(-8,-4,16,8); ctx.restore(); }
+  // tables fold away
+  [[420,0.5,8.2],[800,0.9,8.5]].forEach(([x,t0,tf])=>{ const k=easeOutBack(Math.min(1,Math.max(0,(tt-t0)/0.35)))*(1-Math.min(1,Math.max(0,(tt-tf)/0.3))); if(k<=0) return;
+    ctx.save(); ctx.translate(x,FLOOR); ctx.scale(AS60*k,AS60*k); ctx.translate(-x,-FLOOR); drawTable(x,0,0); dressedTableK(x,1); ctx.restore(); });
+  // chairs pop in, then each is carried off
+  const cpop=i=>easeOutBack(Math.min(1,Math.max(0,(tt-(0.3+i*0.15))/0.3)));
+  CH60.forEach(([cx,pk],i)=>{ if(tt>=pk) return; const k=cpop(i); if(k<=0) return;
+    ctx.save(); ctx.translate(cx,FLOOR); ctx.scale(AS60*k,AS60*k); ctx.translate(-cx,-FLOOR); drawChair(cx,0,0,0); ctx.restore(); });
+  // stack of picked-up chairs
+  const ns=nStack60(tt); if(ns>0){ const last=DROPS60.filter(d=>tt>=d[0]).pop()[0]; const th=Math.max(0,1-(tt-last)/0.25);
+    ctx.save(); ctx.translate(STACKX60,FLOOR); ctx.scale(AS60,AS60); drawFoldedStack(0,0,ns,th*Math.sin(t*40)*2); ctx.restore(); }
+  // UNC sleeps in his chair, wakes, carries it the wrong way (upside down)
+  if(tt<14.4){ const k=cpop(5); if(k>0){ const up=Math.min(1,Math.max(0,(tt-14.0)/0.4));
+    ctx.save(); ctx.translate(UNCX60,FLOOR); ctx.scale(AS60*k,AS60*k); ctx.translate(-UNCX60,-FLOOR);
+    if(tt<14.0){ const a2=3+3*Math.sin(t*2.4); ctx.translate(UNCX60+95,FLOOR); ctx.rotate(rad(a2)); ctx.translate(-(UNCX60+95),-FLOOR); }
+    drawChair(UNCX60,0,0,0);
+    const p=quickSit(UNCX60,1-up,undefined); p.mouth=(up>0)?'o':'flat'; if(up>0) p.eyes='wide'; drawMan(p); ctx.restore();
+    if(tt<14.0){ ctx.save(); ctx.fillStyle='#f6f1e4'; ctx.strokeStyle=INK; ctx.lineWidth=6; ctx.textAlign='center';
+      [0,1,2].forEach(i=>{ const ph=(t*0.7+i*0.33)%1; ctx.globalAlpha=Math.min(1,(1-ph)*1.6); ctx.font='900 '+(34+i*10)+'px "Archivo Black"'; ctx.strokeText('Z',UNCX60+90+i*30,FLOOR-330-ph*150-i*10); ctx.fillText('Z',UNCX60+90+i*30,FLOOR-330-ph*150-i*10); });
+      ctx.restore(); } } }
+  else if(tt<17.0){ const p=Object.assign(walkPose(uncX60(tt),t,-1,undefined),{arm:{sh:170,el:-10},arm2:{sh:170,el:-10},mouth:'flat'}); delete p.style; kidWithProp(p,AS60,chairProp60(1,true)); }
+  else { kidWithProp({x:DROPX60+10, face:-1, legs:[{hip:8,knee:6},{hip:-6,knee:6}], arm:{sh:60,el:24}, mouth:(tt<20.0)?'o':'flat', eyes:(tt<20.0)?'wide':undefined}, AS60); }
+  // carriers: Lil, Baby, Mrs. Never Wrong, Tyler
+  CARR60.forEach(c=>carr60(c,tt,t));
+  // DAD directs the pickup, panics at the red chair, takes the loss
+  const wob=(tt>=18.0&&tt<20.0);
+  const dArm=(tt>=0.4&&tt<8.0)?{sh:150+Math.sin(t*10)*25,el:-20}:{sh:60,el:24};
+  kidWithProp({x:75, face:1, legs:[{hip:8,knee:6},{hip:-6,knee:6}], arm:dArm, mouth:wob?'o':(tt>=20.0)?'flat':'smile', eyes:wob?'wide':undefined, style:STYLER2}, AS60);
+  if(wob) sweat(65, kidHeadY(AS60)+40, t);
+  vaehK(1030, KV60, (tt>=17.0)?'smile':'flat');
+  // LIL WOBBLES slides in at 18.0, collapses at 20.0 when the cat looks at it
+  if(tt>=18.0){ const k=easeOutBack(Math.min(1,(tt-18.0)/0.3)); const br=Math.min(1,Math.max(0,(tt-20.0)/0.4)); const w=(br>0)?0:Math.sin(t*17)*3;
+    ctx.save(); ctx.translate(600,FLOOR); ctx.scale(k,k); ctx.translate(-600,-FLOOR); wobblesK(600,AS60,w,br); ctx.restore(); }
+  // THE CAT trots in and takes the best seat: the top of the stack
+  if(tt>=18.8){ const gy=FLOOR-145-2; const k=Math.min(1,(tt-18.8)/1.1);
+    if(k<1){ const hop=Math.sin(k*Math.PI)*70; drawCatD(lerp(1300,STACKX60,ease(k)), lerp(FLOOR-4, gy, Math.max(0,(k-0.6)/0.4))-hop, {pose:'trot', face:-1, t:t}); }
+    else drawCatD(STACKX60, gy, {pose:'sit', face:1, t:t, s:0.9}); }
+  ctx.restore();
+  if(t>=17.0&&t<17.6){ const kk=easeOutBack(Math.min(1,(t-17.0)/0.25)); starburst(540,900,kk*0.75,'6 OF 6.'); }
+  showBadge(60);
+  if(t<2.6) caption(['DEC 26. MORNING AFTER.','PICKUP DAY.'],300,1,46);
+  if(t>=2.8&&t<5.4) captionPop(['THE CREW','CARRIES IT BACK.'],300,2.8,t,48);
+  if(t>=4.9&&t<6.5) speakCloud(450, kidHeadY(KB60), ['ME TOO.'], 4.9, t, 40);   // Baby copies Lil
+  if(t>=5.5&&t<8.4) captionPop(['THE CHAIRS','STACK UP.'],300,5.5,t,52);
+  if(t>=8.7&&t<10.5) speakCloud(150, kidHeadY(AS60), ['WHERE DID YOU','EVEN COME FROM?'], 8.7, t, 40, 880);   // Dad asks
+  if(t>=10.6&&t<12.4) speakCloud(760, kidHeadY(KT60), ['...im the new intern.'], 10.6, t, 40);   // Tyler
+  if(t>=12.7&&t<14.2) captionPop(['TYLER TAKES','BOTH.'],300,12.7,t,52);
+  if(t>=14.3&&t<15.9) captionPop(['UNC WAKES UP.','(FINALLY.)'],300,14.3,t,50);
+  if(t>=15.0&&t<16.9) speakCloud(1030, kidHeadY(KV60), ['...this is SO','embarrassing.'], 15.0, t, 40);   // Vaeh
+  if(t>=15.9&&t<17.0) speakCloud(uncX60(t), kidHeadY(AS60), ['I GOT IT.'], 15.9, t, 40);   // Unc
+  if(t>=17.7&&t<19.5) captionPop(['MRS. NEVER WRONG','COUNTED TWICE.'],300,17.7,t,48);
+  if(t>=18.4&&t<20.0) speakCloud(150, kidHeadY(AS60), ['NOT OURS.'], 18.4, t, 44, 880);   // Dad
+  if(t>=20.0&&t<21.4) captionPop(['THE CAT TOOK','THE BEST SEAT.'],300,20.0,t,50);
+  if(t>=21.5&&t<23.45){ captionPop(['WHO PICKS UP','AFTER YOUR PARTY?'],300,21.5,t,48); caption(['SEASON TWO RECORD: 13 W · 7 L'],1500,(t-21.5)/0.35,30); }
+}
+REELS[60]=ep60; SHAKES[60]=[17.0,0.2,8]; TAGLINES[60]='WE DELIVER IT. WE PICK IT UP.'; window.ENDTIMES[60]=23.5;
+
 
 // ================= TIKTOK CUT 1 · THE CHEAP CHAIR (11s seamless loop) =================
 // TikTok charter: punchline frame first, text in second one, ending lands on frame one.
