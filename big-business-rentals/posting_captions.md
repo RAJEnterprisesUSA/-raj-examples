@@ -4016,3 +4016,8 @@ Rotation check: Mon = Price It. Dec 14 package tiers, Dec 21 holiday seat math, 
 Build: build_mon28_priceit.py (from mon21) -> flyers2026/BB26_PriceIt_Mon28.png (1080x1350, navy + gold). DOM box check, no console errors, no overlaps (HOVER flags are descender scroll height only); not eyeballed (no viewer), please check once. Single image (buffer tool takes one image per post). No TikTok (prices on screen).
 FB: "Your table seats six. Your guest list says eight. That is a $2 problem." 5 tags, standard IG cross-link first comment. IG: short version, phone + site, 5 tags (IG first comment unsupported by tool).
 QUEUED both 2026-12-28T13:00:00-08:00 (21:00Z): FB 6b3295e561da62bb5d1a426b, IG 6b3295ecfc98c371423b50d8.
+
+## TUESDAY DEC 29 · 1pm GUESS THE THEME "TROPICAL LUAU" (Hail, 9am Vegas; FB feed + IG feed, single image)
+Rotation check: prior GTTs Old Vegas, Dia de Muertos, Winter Wonderland, Hot Cocoa, 70s Roller Disco (Dec 15), Art Deco NYE (Dec 22). New theme. Clues: 1 colors (coral, teal, pineapple yellow, palm green), 2 palm frond pattern, 3 pineapple + tiki torch. Reveal: FB pinned first comment, IG end of caption. No TikTok (single image). No prices, counts, "free", em dashes.
+Build: build_tue29_guesstheme.py (adapted from tue22) -> flyers2026/BB26_GuessTheme_Tue29.png (1080x1350, dark teal + gold). DOM boxes in canvas, no console errors, swatch pixel probes ok; not eyeballed (no viewer), please check once. Caption line "45 degrees in Las Vegas" is a loose weather hook, not verified.
+QUEUED both 2026-12-29T13:00:00-08:00 (21:00Z): FB 6b33e7638c7ad6599fd8f4c1, IG 6b33e76a8c7ad6599fd8f8a0.
