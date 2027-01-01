@@ -4,7 +4,7 @@ Prepared for Big Business Party Rentals And Events, Las Vegas · week of January
 
 ## The short answer
 
-1,000 real leads a month with no ad spend is possible for a party rental company in a metro the size of Las Vegas, but not from social posts alone and not in one month. The specialists agree on the same thing: no single free channel gets there. It takes six channels stacked together, a fast reply system, and a lead log that proves every lead is a real person.
+1,000 real leads a month with no ad spend is possible for a party rental company in a metro the size of Las Vegas, but not from social posts alone and not in one month. The specialists agree on the same thing: no single unpaid channel gets there. It takes six channels stacked together, a fast reply system, and a lead log that proves every lead is a real person.
 
 Two honest limits up front:
 
@@ -23,14 +23,14 @@ Every lead goes in one log with the day, the channel, what they saw, the event d
 
 | Specialist and source | The idea | How it applies to us |
 |---|---|---|
-| Alex Hormozi, *$100M Leads* | Four ways to get leads: warm outreach, free content, cold outreach, paid ads. Start with warm outreach because it is the easiest. Then add "lead getters": customer referrals, staff, affiliates. Volume is the usual missing piece. | We skip paid ads and work the other three every day, plus referrals and partners. A fixed daily number of personal outreach touches. |
+| Alex Hormozi, *$100M Leads* | Four ways to get leads: warm outreach, posting content, cold outreach, paid ads. Start with warm outreach because it is the easiest. Then add "lead getters": customer referrals, staff, affiliates. Volume is the usual missing piece. | We skip paid ads and work the other three every day, plus referrals and partners. A fixed daily number of personal outreach touches. |
 | Chet Holmes, *The Ultimate Sales Machine* | The Dream 100: a short list of the best partners or buyers gets repeated, personal attention instead of one flyer to everyone. | A list of 100 Las Vegas businesses whose customers need tables and chairs. Contact each one again and again. |
 | John Jantsch, *The Referral Engine* | Partners who serve the same customer can refer more than customers do. Referrals need a system, not luck. | Venues, planners, caterers, DJs, HOAs and churches become a managed partner network. |
 | Marcus Sheridan, *They Ask, You Answer* | Five topics drive the most leads: price and cost, problems, comparisons, reviews, best-of lists. Price is number one. | We already show prices on social. The website needs price pages, a table calculator and honest comparison pages. |
-| Whitespark, Local Search Ranking Factors 2026 | For the Google map results, the top signals are the primary category, distance to the searcher, and reviews (star rating, number of reviews with text, how recent). Being open when people search also ranks high. A visible address helps. | The Google Business Profile is the biggest free lead source. Reviews are the lever we control. |
+| Whitespark, Local Search Ranking Factors 2026 | For the Google map results, the top signals are the primary category, distance to the searcher, and reviews (star rating, number of reviews with text, how recent). Being open when people search also ranks high. A visible address helps. | The Google Business Profile is the biggest unpaid lead source. Reviews are the lever we control. |
 | BrightLocal, Local Consumer Review Survey 2026 | More people now only use businesses with 4.5 stars or higher and fresh reviews. 47% of consumers say fewer than 20 reviews is not enough. Use of AI tools for local recommendations jumped from 6% to 45% in a year. | A steady flow of new reviews every week. Reviews also feed what AI assistants recommend. |
 | MIT and InsideSales lead response study (2007), plus 2026 surveys | Contacting a lead within 5 minutes made reaching them far more likely than waiting 30 minutes. In 2026 surveys, only 3% to 8% of companies reply within 5 minutes. | Replying in 5 minutes beats almost every competitor. Our standard today is one hour. |
-| Party rental industry guides (Event Rental Systems, Goodshuffle, Party Rental Blueprint, The Seat Co.) | Google Business Profile first, primary category "Party equipment rental service". Same business details on every directory. Free wedding listings. Partner with local businesses. Skip paid directories. SEO takes 3 to 6 months. | Confirms the order of work in the plan below. |
+| Party rental industry guides (Event Rental Systems, Goodshuffle, Party Rental Blueprint, The Seat Co.) | Google Business Profile first, primary category "Party equipment rental service". Same business details on every directory. No-cost wedding listings. Partner with local businesses. Skip paid directories. SEO takes 3 to 6 months. | Confirms the order of work in the plan below. |
 
 Most of the industry guides are written by companies that sell marketing or software, so I treat their numbers as rough.
 
@@ -41,14 +41,14 @@ These are monthly targets at month 12. They are my estimates, not researched fac
 | Channel | Target leads a month | What drives it |
 |---|---|---|
 | A. Google Maps, Google Search and the website | 300 to 400 | Top 3 on the map for table, chair, tent and party rental searches across the valley. 100+ reviews. City and price pages. |
-| B. Free listings and marketplaces | 150 to 250 | Facebook Marketplace, Nextdoor, OfferUp, Yelp, Bing, Apple Maps, wedding directories. High volume, many price shoppers. |
+| B. Unpaid listings and marketplaces | 150 to 250 | Facebook Marketplace, Nextdoor, OfferUp, Yelp, Bing, Apple Maps, wedding directories. High volume, many price shoppers. |
 | C. Partner referrals (the Dream 100) | 100 to 200 | 100 partner businesses, each sending one or two people a month. |
 | D. Past customers, reviews and customer referrals | 50 to 100 | Rebooking reminders, the referral thank-you, review requests. |
 | E. Direct outreach to businesses and groups | 50 to 100 | Personal messages and calls to offices, schools, churches, HOAs and apartment communities. |
 | F. Organic social and local Facebook groups | 50 to 100 | The daily post, replies to comments, answering "looking for tables and chairs" posts in local groups. |
 | **Total** | **700 to 1,150** | |
 
-The lesson from the table: social media, where most of the effort has gone so far, is the smallest channel. Google and the free listings are the largest. The weekly reports already showed that static promo posts got almost no reach.
+The lesson from the table: social media, where most of the effort has gone so far, is the smallest channel. Google and the unpaid listings are the largest. The weekly reports already showed that static promo posts got almost no reach.
 
 ### Capacity check
 
@@ -74,9 +74,9 @@ Published booking rates for event businesses range from 5% to 35%, and the sourc
 - Ask every completed customer the same day, using the script in `playbook/review_ask.md`. No reward, no picking only happy customers.
 - Goal: 5 new reviews a week until 100, then never stop. Reply to each one and name the event type.
 
-**Free listings**
-- Claim and match the name, phone and website on Bing Places, Apple Maps, Yelp (free page only) and Nextdoor.
-- Free basic storefronts on wedding directories where offered.
+**Unpaid listings**
+- Claim and match the name, phone and website on Bing Places, Apple Maps, Yelp (basic page only, no paid plan) and Nextdoor.
+- No-cost basic storefronts on wedding directories where offered.
 - Facebook Marketplace and OfferUp: one listing per item (chairs, 6 ft tables, round tables, the $22 set, tents, full-service setup), real photos, real prices, "delivered and picked up". Renew them every week.
 
 **Speed**
