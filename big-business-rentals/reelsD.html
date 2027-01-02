@@ -7148,6 +7148,97 @@ function ep60(t){
 REELS[60]=ep60; SHAKES[60]=[17.0,0.2,8]; TAGLINES[60]='WE DELIVER IT. WE PICK IT UP.'; window.ENDTIMES[60]=23.5;
 
 
+// ================= EP. 61 · THE RESOLUTIONS (Sat Jan 2 2027) =================
+const AS61=0.62, KL61=KIDSCALE.lil*AS61, KB61=KIDSCALE.baby*AS61, KP61=KIDSCALE.princess*AS61, KT61=0.56;
+const F61=[{hip:8,knee:6},{hip:-6,knee:6}], GX61=830, GS61=1.2;
+const ROWS61=[['MRS. NEVER WRONG: BE RIGHT.',0.8,1.8,616],['DAD: ALL CHAIRS, ONE TRIP.',2.6,6.7,680],['LIL + BABY: CARRY LIKE DAD.',7.6,10.9,744],['PRINCESS: A BIGGER THRONE.',11.7,19.4,808],['THE CAT: NO CHANGES.',20.6,21.7,872]];
+function board61(tt){
+  const k=easeOutBack(Math.min(1,Math.max(0,(tt-0.2)/0.4))); if(k<=0) return;
+  ctx.save(); ctx.translate(540,700); ctx.scale(k,k); ctx.translate(-540,-700);
+  ctx.strokeStyle=INK; ctx.lineWidth=16; ctx.lineCap='round';
+  [[330,930,290,FLOOR-8],[750,930,790,FLOOR-8]].forEach(([a,b,c,d])=>{ ctx.beginPath(); ctx.moveTo(a,b); ctx.lineTo(c,d); ctx.stroke(); });
+  ctx.lineWidth=10; ctx.fillStyle='#f6f1e4'; rr(140,470,800,460,22); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=PURPLE; rr(140,470,800,96,22); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=GOLD; ctx.font='46px "Archivo Black"'; ctx.textAlign='center'; ctx.textBaseline='alphabetic'; ctx.fillText('2027 RESOLUTIONS',540,537);
+  ROWS61.forEach(([s,t0,t1,y])=>{ const el=tt-t0; if(el<0) return;
+    ctx.save(); ctx.font='32px "Archivo Black"'; ctx.textAlign='left'; ctx.fillStyle='#1d2d5c';
+    ctx.beginPath(); ctx.rect(180,y-44,Math.min(1,el/0.7)*700,64); ctx.clip(); ctx.fillText(s,185,y); ctx.restore();
+    ctx.save(); ctx.lineWidth=6; ctx.strokeStyle=INK; ctx.fillStyle='#fff'; rr(868,y-34,44,44,8); ctx.fill(); ctx.stroke();
+    if(tt>=t1){ const kk=easeOutBack(Math.min(1,(tt-t1)/0.25)); ctx.translate(890,y-12); ctx.scale(kk,kk); ctx.strokeStyle='#2f9e44'; ctx.lineWidth=9; ctx.lineCap='round'; ctx.lineJoin='round';
+      ctx.beginPath(); ctx.moveTo(-13,0); ctx.lineTo(-3,11); ctx.lineTo(15,-14); ctx.stroke(); }
+    ctx.restore(); });
+  ctx.restore();
+}
+const KIDS61=[{sty:STYLELB,s:KL61,n:2,x:480,in:[7.4,8.5],out:[10.6,12.0]},{sty:STYLEBB,s:KB61,n:3,x:780,in:[7.6,8.6],out:[10.9,12.1]}];
+function kid61(c,tt,t){
+  if(tt<c.in[0]||tt>=c.out[1]) return; const up={arm:{sh:170,el:-10},arm2:{sh:170,el:-10}}; let p;
+  if(tt<c.in[1]) p=Object.assign(walkPose(lerp(1300,c.x,ease((tt-c.in[0])/(c.in[1]-c.in[0]))),t,-1,c.sty),up);
+  else if(tt<c.out[0]) p=Object.assign({x:c.x, face:-1, legs:F61, mouth:'smile', style:c.sty},up);
+  else p=Object.assign(walkPose(lerp(c.x,1400,ease((tt-c.out[0])/(c.out[1]-c.out[0]))),t,1,c.sty),up);
+  kidWithProp(p,c.s,chairProp60(c.n,false));
+}
+function ep61(t){
+  const fz=freezeOf(t,[[6.7,7.3]]); const tt=fz?fz[0]:t;
+  ctx.save();
+  drawRoom(); miniPumpkin(1040, FLOOR+88);
+  board61(tt);
+  // the six chairs wait on the right, then land in a stack on the left
+  const sk=easeOutBack(Math.min(1,Math.max(0,(tt-0.6)/0.35)));
+  if(tt<5.0&&sk>0){ ctx.save(); ctx.translate(780,FLOOR); ctx.scale(AS61*sk,AS61*sk); drawFoldedStack(0,0,6,0); ctx.restore(); }
+  if(tt>=7.4){ const d=Math.max(0.01,easeOutBack(Math.min(1,(tt-7.4)/0.25))); ctx.save(); ctx.translate(200,FLOOR); ctx.scale(AS61,AS61*d); drawFoldedStack(0,0,6,(tt<7.9)?Math.sin(t*40)*2:0); ctx.restore(); }
+  // MRS. NEVER WRONG: stands at the right, already ticked, points at her row at the end
+  kidWithProp({x:1030, face:-1, legs:F61, arm:(tt>=21.5&&tt<23.6)?{sh:110,el:-60}:{sh:60,el:24}, mouth:'flat', style:STYLEW}, AS61);
+  KIDS61.forEach(c=>kid61(c,tt,t));
+  // DAD: points at the board, walks to the chairs, carries all six in one trip
+  const dx=(tt<3.4)?130:(tt<5.0)?lerp(130,660,ease((tt-3.4)/1.6)):(tt<6.7)?lerp(660,330,ease((tt-5.0)/1.7)):330;
+  const wonder=(tt>=15.6&&tt<17.7);
+  if(tt<3.4) kidWithProp({x:dx, face:1, legs:F61, arm:(tt>=0.4&&tt<2.6)?{sh:150+Math.sin(t*10)*25,el:-20}:{sh:60,el:24}, mouth:'smile', style:STYLER2}, AS61);
+  else if(tt<5.0) kidWithProp(walkPose(dx,t,1,STYLER2), AS61);
+  else if(tt<7.4){ const still=(tt>=6.6); const p=still?{x:dx, face:-1, legs:F61, mouth:'smile', style:STYLER2}:Object.assign(walkPose(dx,t,-1,STYLER2),{});
+    Object.assign(p,{arm:{sh:170,el:-10},arm2:{sh:170,el:-10}}); kidWithProp(p,AS61,chairProp60(6,false)); }
+  else kidWithProp({x:dx, face:1, legs:F61, arm:{sh:60,el:24}, mouth:wonder?'o':'smile', eyes:wonder?'wide':undefined, style:STYLER2}, AS61);
+  // PRINCESS: walks in with a request, later sits in the giant chair
+  if(tt>=11.6&&tt<19.3){ let x, face=-1, p;
+    if(tt<12.7){ x=lerp(1300,640,ease((tt-11.6)/1.1)); p=walkPose(x,t,-1,STYLEPB); }
+    else if(tt<18.6){ x=640; p={x:x, face:-1, legs:F61, arm:{sh:150,el:-30}, mouth:'smile', style:STYLEPB}; }
+    else { x=lerp(640,GX61-60,ease((tt-18.6)/0.7)); p=walkPose(x,t,1,STYLEPB); }
+    // giant chair is drawn first so she walks in front of it
+    p.__x=x; window.__pp61=p; }
+  else window.__pp61=null;
+  // TYLER pops up out of nowhere with a chair that is too big (he thought BIGGER, literally)
+  if(tt>=15.6){ const k=easeOutBack(Math.min(1,(tt-15.6)/0.3)); ctx.save(); ctx.translate(500,FLOOR); ctx.scale(k,k); ctx.translate(-500,-FLOOR);
+    kidWithProp({x:500, face:-1, legs:F61, arm:{sh:60,el:24}, mouth:(tt>=17.7)?'flat':'smile', style:STYLET}, KT61); ctx.restore(); }
+  if(tt>=15.7){ const k=easeOutBack(Math.min(1,(tt-15.7)/0.35)); ctx.save(); ctx.translate(GX61,FLOOR); ctx.scale(GS61*k,GS61*k); ctx.translate(-GX61,-FLOOR); drawChair(GX61,0,0,0);
+    if(tt>=19.3){ const p=quickSit(GX61,1,STYLEPB); p.mouth='smile'; const sk2=KP61/GS61;
+      ctx.save(); ctx.translate(p.x,HIP_SEAT); ctx.scale(sk2,sk2); ctx.translate(-p.x,-HIP_SEAT); drawMan(p); tiaraK(p.x-95,HIP_SEAT-388+8,1.3); ctx.restore(); }
+    ctx.restore(); }
+  const pp=window.__pp61; if(pp){ kidWithProp(pp,KP61); tiaraK(pp.x, kidHeadY(KP61)+8, KP61*1.3); }
+  // THE CAT trots in and sits, unchanged
+  if(tt>=19.6){ const k=Math.min(1,(tt-19.6)/1.0);
+    if(k<1) drawCatD(lerp(-120,590,ease(k)), FLOOR-4, {pose:'trot', face:1, t:t});
+    else drawCatD(590, FLOOR, {pose:'sit', face:-1, t:t, s:1.0}); }
+  ctx.restore();
+  if(t>=0.3) confettiBurst(t,0.3,540,FLOOR-1000,45,2.2);
+  if(t>=6.7&&t<7.3){ const kk=easeOutBack(Math.min(1,(t-6.7)/0.25)); starburst(540,1010,kk*0.55,'ONE TRIP.'); }
+  showBadge(61);
+  if(t<2.6) caption(['JAN 2. NEW YEAR.','NEW RESOLUTIONS.'],300,1,46);
+  if(t>=2.8&&t<5.0) captionPop(['DAD WANTS','ONE TRIP.'],300,2.8,t,52);
+  if(t>=5.2&&t<6.6) captionPop(['SIX CHAIRS.'],300,5.2,t,52);
+  if(t>=7.7&&t<10.3) captionPop(['LIL AND BABY','CARRY LIKE DAD.'],300,7.7,t,48);
+  if(t>=8.6&&t<10.4) speakCloud(480, kidHeadY(KL61), ['TWO.'], 8.6, t, 40);   // Lil
+  if(t>=9.3&&t<11.1) speakCloud(780, kidHeadY(KB61), ['THREE.'], 9.3, t, 40);   // Baby
+  if(t>=12.0&&t<13.8) captionPop(['PRINCESS HAS','A REQUEST.'],300,12.0,t,48);
+  if(t>=12.8&&t<14.6) speakCloud(640, kidHeadY(KP61), ['A BIGGER THRONE.'], 12.8, t, 40);   // Princess
+  if(t>=14.0&&t<15.8) speakCloud(330, kidHeadY(AS61), ['THINK BIGGER.'], 14.0, t, 40);   // Dad
+  if(t>=15.8&&t<17.6) speakCloud(330, kidHeadY(AS61), ['WHERE DID YOU','EVEN COME FROM?'], 15.8, t, 40);   // Dad asks
+  if(t>=17.7&&t<19.5) speakCloud(500, kidHeadY(KT61), ['...im the new intern.'], 17.7, t, 40);   // Tyler
+  if(t>=19.5&&t<21.3){ const sk2=KP61/GS61; speakCloud(GX61+((GX61-24-95*sk2)-GX61)*GS61, FLOOR+((HIP_SEAT-388*sk2)-FLOOR)*GS61, ['PERFECT.'], 19.5, t, 40); }   // Princess on the giant chair
+  if(t>=20.6&&t<22.4) captionPop(['THE CAT:','NO CHANGES.'],300,20.6,t,52);
+  if(t>=22.5&&t<24.45){ captionPop(['WHAT IS YOUR','2027 RESOLUTION?'],300,22.5,t,48); caption(['SEASON TWO RECORD: 14 W · 7 L'],1500,(t-22.5)/0.35,30); }
+}
+REELS[61]=ep61; SHAKES[61]=[6.7,0.2,8]; TAGLINES[61]='THINK BIG. WE BRING THE CHAIRS.'; window.ENDTIMES[61]=24.5;
+
+
 // ================= TIKTOK CUT 1 · THE CHEAP CHAIR (11s seamless loop) =================
 // TikTok charter: punchline frame first, text in second one, ending lands on frame one.
 function tkTag(label){
